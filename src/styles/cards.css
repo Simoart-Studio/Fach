@@ -16,13 +16,6 @@
   color: var(--muted);
 }
 
-.card__n {
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  color: var(--accent);
-}
-
 .card__more {
   margin-top: auto;
   padding-top: 12px;
@@ -77,6 +70,11 @@
   border: 1px solid var(--accent);
   transform: translate(10px, 10px);
   transition: transform 0.4s ease;
+}
+
+.page-head .frame::before,
+.section--dark .frame::before {
+  border-color: var(--accent-light);
 }
 
 .frame img {

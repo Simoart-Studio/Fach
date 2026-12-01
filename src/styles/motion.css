@@ -12,15 +12,15 @@
   transform: none;
 }
 
-.js .rv.head h2::after,
-.js .rv.split__text h2::after {
+.js .rv h2::before,
+.js .rv h2::after {
   transform: scaleX(0);
 }
 
-.js .rv.is-in.head h2::after,
-.js .rv.is-in.split__text h2::after {
+.js .rv.is-in h2::before,
+.js .rv.is-in h2::after {
   transform: scaleX(1);
-  transition: transform 0.8s ease 0.3s;
+  transition: transform 0.9s ease 0.2s;
 }
 
 @media (prefers-reduced-motion: reduce) {

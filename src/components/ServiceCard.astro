@@ -5,9 +5,8 @@ import { byName, photo } from "../lib/photos";
 
 interface Props {
   service: Service;
-  index?: number;
 }
-const { service, index } = Astro.props;
+const { service } = Astro.props;
 const img = byName(service.image);
 ---
 
@@ -16,7 +15,6 @@ const img = byName(service.image);
     <Image src={photo(img.name)} alt={img.alt} />
   </div>
   <div class="card__body">
-    {index !== undefined && <span class="card__n">{String(index + 1).padStart(2, "0")}</span>}
     <h3>{service.title}</h3>
     <p>{service.summary}</p>
     <span class="card__more">Zobacz zakres</span>

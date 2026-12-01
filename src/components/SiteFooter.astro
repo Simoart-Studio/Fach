@@ -1,42 +1,62 @@
 ---
+import { Image } from "astro:assets";
 import { navLeft } from "../content/navigation";
-import { mapsHref, phoneHref, site } from "../content/site";
 import { services } from "../content/services";
+import { mapsHref, phoneHref, site } from "../content/site";
+import { photo } from "../lib/photos";
+
+interface Props {
+  cta?: boolean;
+}
+const { cta = false } = Astro.props;
 ---
 
 <footer class="footer">
-  <div class="container footer__grid">
-    <div>
-      <a class="footer__brand" href="/">{site.name}</a>
-      <p>{site.legalName}</p>
+  <Image class="footer__bg" src={photo("podlogowka-petle-01")} alt="" />
+  {
+    cta && (
+      <div class="container footer__cta">
+        <h2>Zadzwoń – omówię zakres prac i ustalę termin.</h2>
+        <a class="btn" href={phoneHref}>Zadzwoń: {site.phoneDisplay}</a>
+      </div>
+    )
+  }
+  <div class="container">
+    <div class="footer__frame">
+      <div class="footer__grid">
+        <div>
+          <a class="footer__brand" href="/">{site.name}</a>
+          <p>{site.legalName}</p>
+        </div>
+        <div>
+          <h3>Usługi</h3>
+          <ul>
+            {services.map((s) => <li><a href={`/uslugi/${s.slug}`}>{s.title}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <h3>Firma</h3>
+          <ul>
+            {navLeft.filter((l) => l.href !== "/uslugi").map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+            <li><a href="/kontakt">Kontakt</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Kontakt</h3>
+          <ul>
+            <li><a href={phoneHref}>{site.phoneDisplay}</a></li>
+            <li>
+              <a href={mapsHref} rel="noopener" target="_blank">
+                {site.address.street}<br />{site.address.postalCode} {site.address.city}
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bar">
+        <span>© {new Date().getFullYear()} {site.legalName}</span>
+        <a href="/polityka-prywatnosci">Polityka prywatności</a>
+      </div>
     </div>
-    <div>
-      <h3>Usługi</h3>
-      <ul>
-        {services.map((s) => <li><a href={`/uslugi/${s.slug}`}>{s.title}</a></li>)}
-      </ul>
-    </div>
-    <div>
-      <h3>Firma</h3>
-      <ul>
-        {navLeft.filter((l) => l.href !== "/uslugi").map((l) => <li><a href={l.href}>{l.label}</a></li>)}
-        <li><a href="/kontakt">Kontakt</a></li>
-      </ul>
-    </div>
-    <div>
-      <h3>Kontakt</h3>
-      <ul>
-        <li><a href={phoneHref}>{site.phoneDisplay}</a></li>
-        <li>
-          <a href={mapsHref} rel="noopener" target="_blank">
-            {site.address.street}<br />{site.address.postalCode} {site.address.city}
-          </a>
-        </li>
-      </ul>
-    </div>
-  </div>
-  <div class="container footer__bar">
-    <span>© {new Date().getFullYear()} {site.legalName}</span>
-    <a href="/polityka-prywatnosci">Polityka prywatności</a>
   </div>
 </footer>

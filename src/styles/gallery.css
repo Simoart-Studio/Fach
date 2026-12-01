@@ -23,8 +23,8 @@
 
 .chip.is-active {
   color: #fff;
-  background: var(--ink);
-  border-color: var(--ink);
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 .gallery {

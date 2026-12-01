@@ -1,12 +1,18 @@
 :root {
-  --bg: #ffffff;
-  --alt: #f3f5f7;
+  --bg: #faf7f0;
+  --alt: #f1ece0;
   --ink: #0e1a24;
   --muted: #5b6770;
-  --line: #e2e6ea;
-  --dark: #0e1a24;
-  --accent: #e8590c;
-  --accent-hover: #c94c08;
+  --line: #e2dccd;
+  --dark: #0d1b33;
+  --accent: #1e3f7a;
+  --accent-hover: #162f5e;
+  --accent-light: #8fb0e6;
+  --button: var(--accent);
+  --button-hover: var(--accent-hover);
+  --on-dark: #eef3fb;
+  --on-dark-muted: #b9c6dc;
+  --band: rgba(30, 63, 122, 0.08);
   --nav-h: 68px;
   --gap: 16px;
   --section-y: 72px;
@@ -148,8 +154,8 @@ h3 {
   font-size: 0.9375rem;
   font-weight: 500;
   color: #fff;
-  background: var(--accent);
-  border: 1px solid var(--accent);
+  background: var(--button);
+  border: 1px solid var(--button);
   cursor: pointer;
   transition:
     background 0.2s,
@@ -193,8 +199,8 @@ h3 {
 
 @media (hover: hover) {
   .btn:hover {
-    background: var(--accent-hover);
-    border-color: var(--accent-hover);
+    background: var(--button-hover);
+    border-color: var(--button-hover);
     transform: translateY(-1px);
   }
 

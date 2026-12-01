@@ -11,12 +11,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 >
   <PageHeader title="Kontakt" lead="Zadzwoń, aby omówić zakres prac i umówić termin." trail={[{ name: "Kontakt" }]} />
   <section class="section">
-    <div class="container split">
-      <div class="split__text">
+    <div class="container">
+      <div class="head">
         <h2>Zadzwoń</h2>
         <a class="btn" href={phoneHref}>{site.phoneDisplay}</a>
       </div>
-      <dl class="rows">
+      <dl class="rows narrow">
         <div><dt>Firma</dt><dd>{site.legalName}</dd></div>
         <div><dt>Telefon</dt><dd><a href={phoneHref}>{site.phoneDisplay}</a></dd></div>
         <div>

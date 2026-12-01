@@ -1,4 +1,4 @@
-const SINGLE_TARGETS = ".head, .split__text, .cta .container, .prose";
+const SINGLE_TARGETS = ".head, .split__content, .footer__cta, .prose";
 const GROUP_TARGETS = ".grid, .rows, .areas, .gallery, .footer__grid";
 const STAGGER_MS = 80;
 const MAX_STAGGER_STEPS = 6;
@@ -95,12 +95,12 @@ const initScrollState = () => {
 
 const initCallbarCover = () => {
   const callbar = document.getElementById("callbar");
-  const cta = document.querySelector(".cta");
-  if (!callbar || !cta || !("IntersectionObserver" in window)) return;
+  const footer = document.querySelector(".footer");
+  if (!callbar || !footer || !("IntersectionObserver" in window)) return;
 
   new IntersectionObserver(([entry]) => {
     callbar.classList.toggle("is-covered", entry.isIntersecting);
-  }).observe(cta);
+  }).observe(footer);
 };
 
 initReveal();

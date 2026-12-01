@@ -15,9 +15,10 @@ interface Props {
   description: string;
   trail?: { name: string; path: string }[];
   overlay?: boolean;
+  cta?: boolean;
 }
 
-const { title, description, trail, overlay = false } = Astro.props;
+const { title, description, trail, overlay = false, cta = false } = Astro.props;
 const base = Astro.site ?? new URL(Astro.url.origin);
 const path = Astro.url.pathname.replace(/(index)?\.html$/, "").replace(/(.)\/$/, "$1") || "/";
 const canonical = new URL(path, base);
@@ -38,7 +39,7 @@ const schemas = [businessSchema(base), ...(trail ? [breadcrumbSchema(base, trail
     />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#0e1a24" />
+    <meta name="theme-color" content="#0d1b33" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pl_PL" />
     <meta property="og:site_name" content={site.name} />
@@ -53,7 +54,7 @@ const schemas = [businessSchema(base), ...(trail ? [breadcrumbSchema(base, trail
     <main id="main">
       <slot />
     </main>
-    <SiteFooter />
+    <SiteFooter cta={cta} />
     <a class="callbar" id="callbar" href={phoneHref}>Zadzwoń: {site.phoneDisplay}</a>
     <script src="../scripts/motion.ts"></script>
   </body>
