@@ -1,0 +1,14 @@
+# FACH – strona usługowa (demo)
+
+Astro, statyczna. Node ≥ 22.12.
+
+    npm install
+    npm run dev        # http://localhost:4321
+    npm run build
+
+## Gdzie co zmieniać
+- Dane firmy, telefon, adres, obszar: `src/content/site.ts`
+- Usługi i ich opisy: `src/content/services.ts` (podstrony generują się same)
+- Nawigacja: `src/content/navigation.ts`
+- Zdjęcia: `src/assets/photos/` (nazwa = grupa-opis-numer). Które są użyte i z jakim opisem: `src/lib/photos.ts`
+- Indeksowanie: domyślnie wyłączone; na produkcji ustaw `PUBLIC_NOINDEX=false` i `PUBLIC_SITE_URL`

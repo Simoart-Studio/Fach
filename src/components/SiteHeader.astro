@@ -1,0 +1,47 @@
+---
+import { navContact, navLeft } from "../content/navigation";
+import { phoneHref, site } from "../content/site";
+
+interface Props {
+  overlay: boolean;
+  path: string;
+}
+const { overlay, path } = Astro.props;
+const current = (href: string) => (path === href || path.startsWith(`${href}/`) ? "page" : undefined);
+---
+
+<header class:list={["nav", { "nav--solid": !overlay }]} id="nav" data-overlay={overlay}>
+  <div class="container nav__row">
+    <nav class="nav__side" aria-label="Główna">
+      {navLeft.map((l) => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
+    </nav>
+    <a class="brand" href="/" aria-label={`${site.name} – strona główna`}>{site.name}</a>
+    <div class="nav__side nav__side--right">
+      <a class="nav__phone" href={phoneHref}>{site.phoneDisplay}</a>
+      <a class="btn btn--sm" href={navContact.href}>{navContact.label}</a>
+    </div>
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer">
+      <span></span><span></span>
+    </button>
+  </div>
+  <div class="drawer" id="drawer">
+    {navLeft.map((l) => <a href={l.href}>{l.label}</a>)}
+    <a href={navContact.href}>{navContact.label}</a>
+    <a href={phoneHref}>{site.phoneDisplay}</a>
+  </div>
+</header>
+
+<script>
+  const nav = document.getElementById("nav")!;
+  const burger = document.getElementById("burger")!;
+  if (nav.dataset.overlay === "true") {
+    const onScroll = () => nav.classList.toggle("is-solid", window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+  burger.addEventListener("click", () => {
+    const open = !nav.classList.contains("is-open");
+    nav.classList.toggle("is-open", open);
+    burger.setAttribute("aria-expanded", String(open));
+  });
+</script>

@@ -1,0 +1,32 @@
+---
+import PageHeader from "../components/PageHeader.astro";
+import { mapsHref, phoneHref, site } from "../content/site";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Kontakt – FACH Adam Stando | hydraulik Trójmiasto"
+  description="Telefon 502 762 856. FACH Adam Stando, ul. Juliusza Słowackiego 31, Kościerzyna. Obsługa całego Trójmiasta."
+  trail={[{ name: "Kontakt", path: "/kontakt" }]}
+>
+  <PageHeader title="Kontakt" lead="Zadzwoń, aby omówić zakres prac i umówić termin." trail={[{ name: "Kontakt" }]} />
+  <section class="section">
+    <div class="container split">
+      <div class="split__text">
+        <h2>Zadzwoń</h2>
+        <a class="btn" href={phoneHref}>{site.phoneDisplay}</a>
+      </div>
+      <dl class="rows">
+        <div><dt>Firma</dt><dd>{site.legalName}</dd></div>
+        <div><dt>Telefon</dt><dd><a href={phoneHref}>{site.phoneDisplay}</a></dd></div>
+        <div>
+          <dt>Adres</dt>
+          <dd>
+            <a href={mapsHref} target="_blank" rel="noopener">{site.address.street}<br />{site.address.postalCode} {site.address.city}</a>
+          </dd>
+        </div>
+        <div><dt>Obszar działania</dt><dd>Całe Trójmiasto: {site.areas.join(", ")}</dd></div>
+      </dl>
+    </div>
+  </section>
+</BaseLayout>

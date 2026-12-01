@@ -1,0 +1,42 @@
+---
+import { Image } from "astro:assets";
+import type { Photo } from "../lib/photos";
+import { photo } from "../lib/photos";
+
+interface Props {
+  title: string;
+  lead?: string;
+  trail?: { name: string; href?: string }[];
+  image?: Photo;
+}
+const { title, lead, trail = [], image } = Astro.props;
+---
+
+<section class:list={["page-head", { "page-head--photo": image }]}>
+  <div class="container">
+    <div class="page-head__text">
+      {
+        trail.length > 0 && (
+          <nav class="crumbs" aria-label="Okruszki">
+            <a href="/">Strona główna</a>
+            {trail.map((t) => (
+              <>
+                <span aria-hidden="true">/</span>
+                {t.href ? <a href={t.href}>{t.name}</a> : <span>{t.name}</span>}
+              </>
+            ))}
+          </nav>
+        )
+      }
+      <h1>{title}</h1>
+      {lead && <p>{lead}</p>}
+    </div>
+    {
+      image && (
+        <div class="frame page-head__img">
+          <Image src={photo(image.name)} alt={image.alt} loading="eager" />
+        </div>
+      )
+    }
+  </div>
+</section>

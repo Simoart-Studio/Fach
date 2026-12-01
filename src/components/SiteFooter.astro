@@ -1,0 +1,42 @@
+---
+import { navLeft } from "../content/navigation";
+import { mapsHref, phoneHref, site } from "../content/site";
+import { services } from "../content/services";
+---
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div>
+      <a class="footer__brand" href="/">{site.name}</a>
+      <p>{site.legalName}</p>
+    </div>
+    <div>
+      <h3>Usługi</h3>
+      <ul>
+        {services.map((s) => <li><a href={`/uslugi/${s.slug}`}>{s.title}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h3>Firma</h3>
+      <ul>
+        {navLeft.filter((l) => l.href !== "/uslugi").map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        <li><a href="/kontakt">Kontakt</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Kontakt</h3>
+      <ul>
+        <li><a href={phoneHref}>{site.phoneDisplay}</a></li>
+        <li>
+          <a href={mapsHref} rel="noopener" target="_blank">
+            {site.address.street}<br />{site.address.postalCode} {site.address.city}
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer__bar">
+    <span>© {new Date().getFullYear()} {site.legalName}</span>
+    <a href="/polityka-prywatnosci">Polityka prywatności</a>
+  </div>
+</footer>

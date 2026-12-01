@@ -1,0 +1,37 @@
+---
+import PageHeader from "../components/PageHeader.astro";
+import { phoneHref, site } from "../content/site";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Polityka prywatności – FACH Adam Stando"
+  description="Informacje o przetwarzaniu danych osobowych w związku z korzystaniem ze strony FACH Adam Stando."
+  trail={[{ name: "Polityka prywatności", path: "/polityka-prywatnosci" }]}
+>
+  <PageHeader title="Polityka prywatności" trail={[{ name: "Polityka prywatności" }]} />
+  <section class="section">
+    <div class="container prose">
+      <h2>Administrator danych</h2>
+      <p>
+        Administratorem danych osobowych jest {site.legalName}, {site.address.street}, {site.address.postalCode}
+        {site.address.city}, tel. <a href={phoneHref}>{site.phoneDisplay}</a>.
+      </p>
+      <h2>Korzystanie ze strony</h2>
+      <p>
+        Strona nie zawiera formularzy, nie używa plików cookies do celów analitycznych ani reklamowych i nie
+        przekazuje danych odwiedzających podmiotom trzecim.
+      </p>
+      <h2>Kontakt telefoniczny</h2>
+      <p>
+        Dane przekazane w rozmowie telefonicznej (imię, numer telefonu, adres realizacji) są przetwarzane
+        wyłącznie w celu ustalenia zakresu prac, wyceny i realizacji zlecenia oraz przez okres wymagany przepisami.
+      </p>
+      <h2>Prawa osoby, której dane dotyczą</h2>
+      <p>
+        Przysługuje Ci prawo dostępu do danych, ich sprostowania, usunięcia lub ograniczenia przetwarzania oraz
+        prawo wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

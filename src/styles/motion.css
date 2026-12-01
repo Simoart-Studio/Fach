@@ -1,0 +1,37 @@
+.js .rv {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s var(--ease);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+
+.js .rv.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.js .rv.head h2::after,
+.js .rv.split__text h2::after {
+  transform: scaleX(0);
+}
+
+.js .rv.is-in.head h2::after,
+.js .rv.is-in.split__text h2::after {
+  transform: scaleX(1);
+  transition: transform 0.8s ease 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

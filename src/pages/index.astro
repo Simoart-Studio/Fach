@@ -1,0 +1,87 @@
+---
+import { Image } from "astro:assets";
+import CtaBand from "../components/CtaBand.astro";
+import Gallery from "../components/Gallery.astro";
+import ServiceCard from "../components/ServiceCard.astro";
+import { services } from "../content/services";
+import { phoneHref, site } from "../content/site";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { byName, photo } from "../lib/photos";
+
+const heroPanels = ["gaz-przylacze-01", "kotlownia-miedz-01", "podlogowka-petle-01", "techniczne-maszynownia-01"];
+const welding = services.find((s) => s.slug === "spawalnictwo")!;
+const weldingPhoto = byName("techniczne-modul-01");
+const featured = ["kotlownia-zasobnik-01", "podlogowka-rozdzielacz-01", "kanalizacja-piwnica-01", "pex-szkielet-01"].map(byName);
+---
+
+<BaseLayout
+  overlay
+  title="FACH Adam Stando – hydraulik, przyłącza gazowe, spawanie | Trójmiasto"
+  description="Instalacje hydrauliczne, przyłącza gazowe oraz spawanie TIG, MIG, autogenem i elektrycznie. Gdańsk, Gdynia, Sopot. FACH Adam Stando, Kościerzyna."
+>
+  <section class="hero">
+    <div class="hero__panels" aria-hidden="true">
+      {heroPanels.map((n) => <Image src={photo(n)} alt="" loading="eager" fetchpriority="high" />)}
+    </div>
+    <div class="container hero__inner">
+      <h1>Usługi hydrauliczne<br />i przyłącza gazowe</h1>
+      <p>Instalacje hydrauliczne, przyłącza gazowe i spawalnictwo. Obsługuję całe Trójmiasto.</p>
+      <div class="hero__cta">
+        <a class="btn" href={phoneHref}>Zadzwoń: {site.phoneDisplay}</a>
+        <a class="btn btn--ghost" href="/uslugi">Zobacz usługi</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="head">
+        <h2>Usługi</h2>
+      </div>
+      <div class="grid grid--3">
+        {services.map((s, i) => <ServiceCard service={s} index={i} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container split split--reverse">
+      <div class="frame frame--dark">
+        <Image src={photo(weldingPhoto.name)} alt={weldingPhoto.alt} />
+      </div>
+      <div class="split__text">
+        <h2>Spawalnictwo</h2>
+        <p class="muted">Cztery metody spawania, dobierane do materiału i rodzaju połączenia.</p>
+        <dl class="rows rows--full">
+          {welding.items.map((m) => <div><dt>{m.title}</dt><dd>{m.text}</dd></div>)}
+        </dl>
+        <a class="btn btn--ghost" href="/uslugi/spawalnictwo">Szczegóły</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="head">
+        <h2>Realizacje</h2>
+      </div>
+      <Gallery items={featured} columns={4} />
+      <p class="more"><a class="link" href="/realizacje">Wszystkie realizacje</a></p>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container split">
+      <div class="split__text">
+        <h2>Obszar działania</h2>
+        <p class="muted">Realizuję zlecenia na terenie całego Trójmiasta. Siedziba firmy znajduje się w Kościerzynie.</p>
+      </div>
+      <ul class="areas">
+        {site.areas.map((a) => <li>{a}</li>)}
+        <li>{site.address.city} – siedziba</li>
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

@@ -1,0 +1,24 @@
+---
+import { Image } from "astro:assets";
+import type { Service } from "../content/services";
+import { byName, photo } from "../lib/photos";
+
+interface Props {
+  service: Service;
+  index?: number;
+}
+const { service, index } = Astro.props;
+const img = byName(service.image);
+---
+
+<a class="card card--photo" href={`/uslugi/${service.slug}`}>
+  <div class="card__img">
+    <Image src={photo(img.name)} alt={img.alt} />
+  </div>
+  <div class="card__body">
+    {index !== undefined && <span class="card__n">{String(index + 1).padStart(2, "0")}</span>}
+    <h3>{service.title}</h3>
+    <p>{service.summary}</p>
+    <span class="card__more">Zobacz zakres</span>
+  </div>
+</a>
