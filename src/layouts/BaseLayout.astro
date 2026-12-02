@@ -8,7 +8,8 @@ import "@fontsource/ibm-plex-sans/latin-ext-600.css";
 import "../styles/global.css";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
-import { site } from "../content/site";
+import Icon from "../components/Icon.astro";
+import { phoneHref, site } from "../content/site";
 import { isNoindex } from "../lib/env";
 import { breadcrumbSchema, businessSchema, toJsonLd, websiteSchema } from "../lib/structuredData";
 
@@ -71,6 +72,10 @@ const schemas = [
       <slot />
     </main>
     <SiteFooter cta={cta} />
+    <a class="callfab" id="callfab" href={phoneHref} aria-label={`Zadzwoń: ${site.phoneDisplay}`}>
+      <Icon name="phone" size={22} />
+      <span>Zadzwoń</span>
+    </a>
     <script src="../scripts/motion.ts"></script>
   </body>
 </html>

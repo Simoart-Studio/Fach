@@ -103,10 +103,6 @@
   white-space: nowrap;
 }
 
-.brand__mark {
-  flex: none;
-}
-
 .brand__text {
   display: flex;
   flex-direction: column;
@@ -285,6 +281,10 @@
     grid-column: 2;
   }
 
+  .nav .brand__text {
+    align-items: center;
+  }
+
   .brand__name {
     font-size: 1.25rem;
   }
@@ -309,5 +309,83 @@
 
   .nav__side a:not(.btn):hover::after {
     transform: scaleX(1);
+  }
+}
+
+/* Pływający przycisk telefonu – pojawia się po przewinięciu */
+.callfab {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + var(--safe-b));
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 56px;
+  padding: 0 22px 0 18px;
+  font-weight: 600;
+  color: var(--button-ink);
+  background: var(--spark);
+  border: 1px solid var(--spark);
+  box-shadow:
+    0 14px 30px -10px rgba(210, 105, 46, 0.45),
+    0 6px 16px -8px rgba(10, 11, 13, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.35s var(--ease),
+    visibility 0s 0.35s,
+    background 0.2s;
+}
+
+.callfab.is-shown {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.3s ease,
+    transform 0.35s var(--ease),
+    visibility 0s,
+    background 0.2s;
+}
+
+.callfab .icon {
+  animation: ring 4s ease-in-out 1s infinite;
+}
+
+@keyframes ring {
+  0%,
+  88%,
+  100% {
+    transform: none;
+  }
+  91% {
+    transform: rotate(-12deg);
+  }
+  94% {
+    transform: rotate(12deg);
+  }
+  97% {
+    transform: rotate(-6deg);
+  }
+}
+
+html.menu-open .callfab {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@media (min-width: 960px) {
+  .callfab {
+    right: 32px;
+    bottom: 32px;
+  }
+}
+
+@media (hover: hover) {
+  .callfab:hover {
+    background: var(--button-hover);
   }
 }

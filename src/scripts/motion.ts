@@ -5,6 +5,7 @@ const MAX_STAGGER_STEPS = 6;
 const REVEAL_DURATION_MS = 900;
 const HIDE_NAV_AFTER_PX = 240;
 const SCROLL_TOLERANCE_PX = 4;
+const SHOW_CALL_AFTER_PX = 360;
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -63,6 +64,8 @@ const initReveal = () => {
 
 const initScrollState = () => {
   const nav = document.getElementById("nav");
+  const fab = document.getElementById("callfab");
+  let footerVisible = false;
   let lastY = window.scrollY;
   let frameRequested = false;
 
@@ -76,6 +79,7 @@ const initScrollState = () => {
       if (y <= HIDE_NAV_AFTER_PX || scrollingUp) nav.classList.remove("nav--hidden");
     }
 
+    fab?.classList.toggle("is-shown", y > SHOW_CALL_AFTER_PX && !footerVisible);
     lastY = y;
     frameRequested = false;
   };
@@ -85,6 +89,14 @@ const initScrollState = () => {
     frameRequested = true;
     requestAnimationFrame(update);
   };
+
+  const footer = document.querySelector(".footer");
+  if (footer && "IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      footerVisible = entry.isIntersecting;
+      update();
+    }).observe(footer);
+  }
 
   window.addEventListener("scroll", onScroll, { passive: true });
   update();

@@ -7,12 +7,12 @@
   --line: #d8d5ce;
   --dark: #16181b;
   --dark-2: #202328;
-  --accent: #c2410c;
-  --accent-hover: #9a3412;
-  --accent-light: #ff922b;
-  --spark: #f76707;
+  --accent: #a84b1c;
+  --accent-hover: #8a3c15;
+  --accent-light: #e39a68;
+  --spark: #d2692e;
   --button: var(--spark);
-  --button-hover: #ff7f24;
+  --button-hover: #dc7a44;
   --button-ink: #16181b;
   --on-dark: #f2f1ee;
   --on-dark-muted: #aeb2b8;

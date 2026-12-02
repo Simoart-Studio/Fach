@@ -8,10 +8,6 @@ const { class: cls } = Astro.props;
 ---
 
 <a class:list={["brand", cls]} href="/" aria-label={`${site.name} – strona główna`}>
-  <svg class="brand__mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
-    <rect width="32" height="32" fill="#f76707" />
-    <path d="M11 8h11v3h-7.5v4H20v3h-5.5v6H11z" fill="#16181b" />
-  </svg>
   <span class="brand__text">
     <span class="brand__name">{site.name}</span>
     <span class="brand__sub">{site.short}</span>
