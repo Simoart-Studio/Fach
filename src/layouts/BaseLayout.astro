@@ -26,7 +26,7 @@ const { title, description, trail, overlay = true, cta = false, schemas: extra =
 const base = Astro.site ?? new URL(Astro.url.origin);
 const path = Astro.url.pathname.replace(/(index)?\.html$/, "").replace(/(.)\/$/, "$1") || "/";
 const canonical = new URL(path, base);
-const ogImage = new URL("/og-image.jpg", base);
+const ogImage = new URL("/og-fach.jpg", base);
 const schemas = [
   businessSchema(base),
   ...(path === "/" ? [websiteSchema(base)] : []),

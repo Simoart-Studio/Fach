@@ -16,7 +16,7 @@ export function businessSchema(base: URL): Schema {
     legalName: site.legalName,
     description: site.description,
     url: new URL("/", base).href,
-    image: new URL("/og-image.jpg", base).href,
+    image: new URL("/og-fach.jpg", base).href,
     logo: new URL("/icon-512.png", base).href,
     telephone: site.phone,
     foundingDate: site.foundedIso,
