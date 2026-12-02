@@ -1,15 +1,15 @@
 ---
 import PageHeader from "../components/PageHeader.astro";
-import { phoneHref, site } from "../content/site";
+import { phoneHref } from "../content/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout title="Nie znaleziono strony – FACH" description="Nie znaleziono strony.">
-  <PageHeader title="Nie znaleziono strony" lead="Adres jest nieprawidłowy lub strona została przeniesiona." />
+  <PageHeader eyebrow="Błąd 404" title="Nie znaleziono strony" lead="Adres jest nieprawidłowy lub strona została przeniesiona." />
   <section class="section">
-    <div class="container actions">
+    <div class="container actions actions--center">
       <a class="btn" href="/">Strona główna</a>
-      <a class="btn btn--outline" href={phoneHref}>{site.phoneDisplay}</a>
+      <a class="btn btn--outline" href={phoneHref}>Zadzwoń</a>
     </div>
   </section>
 </BaseLayout>

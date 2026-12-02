@@ -1,6 +1,9 @@
 ---
 import { navContact, navLeft } from "../content/navigation";
-import { phoneHref, site } from "../content/site";
+import { services } from "../content/services";
+import { mapsHref, phoneHref, site, smsHref } from "../content/site";
+import Brand from "./Brand.astro";
+import Icon from "./Icon.astro";
 
 interface Props {
   overlay: boolean;
@@ -15,33 +18,88 @@ const current = (href: string) => (path === href || path.startsWith(`${href}/`) 
     <nav class="nav__side" aria-label="Główna">
       {navLeft.map((l) => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
     </nav>
-    <a class="brand" href="/" aria-label={`${site.name} – strona główna`}>{site.name}</a>
+    <Brand />
     <div class="nav__side nav__side--right">
-      <a class="nav__phone" href={phoneHref}>{site.phoneDisplay}</a>
-      <a class="btn btn--sm" href={navContact.href}>{navContact.label}</a>
+      <a class="nav__phone" href={phoneHref}><Icon name="phone" size={18} />Zadzwoń</a>
+      <a class="btn btn--sm" href={navContact.href} aria-current={current(navContact.href)}>{navContact.label}</a>
     </div>
-    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer">
-      <span></span><span></span>
+    <a class="nav__call" href={phoneHref} aria-label="Zadzwoń"><Icon name="phone" size={20} /></a>
+    <button class="burger" id="burger" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="drawer">
+      <span></span><span></span><span></span>
     </button>
   </div>
-  <div class="drawer" id="drawer">
-    {navLeft.map((l) => <a href={l.href}>{l.label}</a>)}
-    <a href={navContact.href}>{navContact.label}</a>
-    <a href={phoneHref}>{site.phoneDisplay}</a>
-  </div>
 </header>
+
+<div class="drawer" id="drawer" aria-label="Menu" hidden>
+  <nav class="drawer__nav" aria-label="Menu mobilne">
+    <a href="/" aria-current={path === "/" ? "page" : undefined}><span>Strona główna</span><Icon name="arrow" size={20} /></a>
+    <a href="/uslugi" aria-current={path === "/uslugi" ? "page" : undefined}><span>Usługi</span><Icon name="arrow" size={20} /></a>
+    <ul class="drawer__sub">
+      {
+        services.map((s) => (
+          <li>
+            <a href={`/uslugi/${s.slug}`} aria-current={current(`/uslugi/${s.slug}`)}>
+              <Icon name={s.icon} size={20} />
+              {s.title}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    {
+      navLeft
+        .filter((l) => l.href !== "/uslugi")
+        .map((l) => (
+          <a href={l.href} aria-current={current(l.href)}>
+            <span>{l.label}</span>
+            <Icon name="arrow" size={20} />
+          </a>
+        ))
+    }
+    <a href={navContact.href} aria-current={current(navContact.href)}><span>{navContact.label}</span><Icon name="arrow" size={20} /></a>
+  </nav>
+  <div class="drawer__foot">
+    <a class="btn btn--block" href={phoneHref}><Icon name="phone" size={20} />Zadzwoń</a>
+    <a class="btn btn--block btn--ghost" href={smsHref}><Icon name="sms" size={20} />Wyślij SMS</a>
+    <a class="drawer__addr" href={mapsHref} target="_blank" rel="noopener">
+      <Icon name="pin" size={18} />{site.address.street}, {site.address.city}
+    </a>
+  </div>
+</div>
 
 <script>
   const nav = document.getElementById("nav")!;
   const burger = document.getElementById("burger")!;
+  const drawer = document.getElementById("drawer")!;
+  const root = document.documentElement;
+
   if (nav.dataset.overlay === "true") {
     const onScroll = () => nav.classList.toggle("is-solid", window.scrollY > 40);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
   }
-  burger.addEventListener("click", () => {
-    const open = !nav.classList.contains("is-open");
-    nav.classList.toggle("is-open", open);
+
+  const setOpen = (open: boolean) => {
+    if (open) drawer.hidden = false;
+    requestAnimationFrame(() => {
+      nav.classList.toggle("is-open", open);
+      drawer.classList.toggle("is-open", open);
+    });
+    root.classList.toggle("menu-open", open);
     burger.setAttribute("aria-expanded", String(open));
+    burger.setAttribute("aria-label", open ? "Zamknij menu" : "Otwórz menu");
+    if (!open) window.setTimeout(() => !drawer.classList.contains("is-open") && (drawer.hidden = true), 300);
+  };
+
+  burger.addEventListener("click", () => setOpen(!nav.classList.contains("is-open")));
+  drawer.addEventListener("click", (e) => {
+    if ((e.target as HTMLElement).closest("a")) setOpen(false);
   });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && nav.classList.contains("is-open")) {
+      setOpen(false);
+      burger.focus();
+    }
+  });
+  window.matchMedia("(min-width: 960px)").addEventListener("change", (e) => e.matches && setOpen(false));
 </script>

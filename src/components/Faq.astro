@@ -1,0 +1,23 @@
+---
+import type { FaqItem } from "../content/faq";
+import Icon from "./Icon.astro";
+
+interface Props {
+  items: FaqItem[];
+}
+const { items } = Astro.props;
+---
+
+<div class="faq">
+  {
+    items.map((item, i) => (
+      <details class="faq__item" open={i === 0}>
+        <summary>
+          <span>{item.q}</span>
+          <Icon name="plus" size={20} class="faq__icon" />
+        </summary>
+        <p>{item.a}</p>
+      </details>
+    ))
+  }
+</div>

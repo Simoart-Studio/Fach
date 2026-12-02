@@ -5,6 +5,9 @@ export interface ServiceItem {
 
 export interface Service {
   slug: string;
+  icon: "drop" | "flame" | "spark";
+  short: string;
+  faq: { q: string; a: string }[];
   title: string;
   summary: string;
   metaTitle: string;
@@ -18,6 +21,22 @@ export const services: Service[] = [
   {
     slug: "instalacje-hydrauliczne",
     image: "kotlownia-miedz-01",
+    icon: "drop",
+    short: "Hydraulika",
+    faq: [
+      {
+        q: "Czy wykonujesz naprawy istniejących instalacji?",
+        a: "Tak. Wykonuję nowe instalacje wodne i kanalizacyjne, a także wymiany i naprawy istniejących.",
+      },
+      {
+        q: "Czy montujesz urządzenia sanitarne?",
+        a: "Tak – biały montaż obejmuje montaż i podłączenie umywalek, misek WC, wanien, brodzików, baterii i armatury.",
+      },
+      {
+        q: "Czy montujesz instalacje solarne?",
+        a: "Tak, montuję systemy instalacyjne, w tym instalacje solarne do podgrzewania ciepłej wody użytkowej.",
+      },
+    ],
     title: "Instalacje hydrauliczne",
     summary: "Hydraulika ogólna, biały montaż oraz montaż systemów, w tym solarów c.w.",
     metaTitle: "Instalacje hydrauliczne Trójmiasto – hydraulik Gdańsk, Gdynia, Sopot",
@@ -43,6 +62,18 @@ export const services: Service[] = [
   {
     slug: "przylacza-gazowe",
     image: "gaz-przylacze-01",
+    icon: "flame",
+    short: "Gaz",
+    faq: [
+      {
+        q: "Od czego zacząć, jeśli potrzebuję przyłącza gazowego?",
+        a: "Podstawą są warunki przyłączenia wydane przez operatora sieci gazowej – to z nich wynika zakres prac. Zadzwoń, a omówimy szczegóły.",
+      },
+      {
+        q: "Gdzie wykonujesz przyłącza?",
+        a: "Na terenie całego Trójmiasta: w Gdańsku, Gdyni i Sopocie.",
+      },
+    ],
     title: "Przyłącza gazowe",
     summary: "Wykonanie przyłączy gazowych do budynków.",
     metaTitle: "Przyłącza gazowe Trójmiasto – Gdańsk, Gdynia, Sopot",
@@ -59,6 +90,18 @@ export const services: Service[] = [
   {
     slug: "spawalnictwo",
     image: "techniczne-maszynownia-01",
+    icon: "spark",
+    short: "Spawanie",
+    faq: [
+      {
+        q: "Którą metodę spawania wybrać?",
+        a: "Metodę dobieram do materiału i rodzaju połączenia. Wystarczy, że opiszesz, co trzeba połączyć.",
+      },
+      {
+        q: "Czy spawasz stal nierdzewną?",
+        a: "Tak. Do stali nierdzewnej stosuję najczęściej metodę TIG, która daje precyzyjne, czyste spoiny.",
+      },
+    ],
     title: "Spawalnictwo",
     summary: "Spawanie TIG, MIG, autogenem oraz elektryczne.",
     metaTitle: "Spawanie TIG, MIG, autogen i elektryczne – Trójmiasto",

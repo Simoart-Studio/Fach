@@ -1,7 +1,26 @@
 ---
+import Faq from "../components/Faq.astro";
+import Icon from "../components/Icon.astro";
 import PageHeader from "../components/PageHeader.astro";
-import { mapsHref, phoneHref, site } from "../content/site";
+import SectionHead from "../components/SectionHead.astro";
+import { generalFaq } from "../content/faq";
+import { mapsHref, phoneHref, site, smsHref, vcardHref } from "../content/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+const actions = [
+  { icon: "phone", title: "Zadzwoń", text: site.phoneDisplay, href: phoneHref, primary: true },
+  { icon: "sms", title: "Wyślij SMS", text: "Oddzwonię", href: smsHref },
+  { icon: "download", title: "Zapisz kontakt", text: "Wizytówka do telefonu", href: vcardHref, download: true },
+  { icon: "pin", title: "Dojazd", text: `${site.address.street}, ${site.address.city}`, href: mapsHref, external: true },
+] as const;
+
+const checklist = [
+  "Lokalizacja – miasto i dzielnica lub adres realizacji",
+  "Krótki opis prac: co jest do wykonania, naprawy lub montażu",
+  "Rodzaj budynku: dom, mieszkanie, lokal użytkowy",
+  "Preferowany termin rozpoczęcia prac",
+  "Przy przyłączu gazowym – warunki przyłączenia od operatora sieci",
+];
 ---
 
 <BaseLayout
@@ -9,14 +28,46 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   description="Telefon 502 762 856. FACH Adam Stando, ul. Juliusza Słowackiego 31, Kościerzyna. Obsługa całego Trójmiasta."
   trail={[{ name: "Kontakt", path: "/kontakt" }]}
 >
-  <PageHeader title="Kontakt" lead="Zadzwoń, aby omówić zakres prac i umówić termin." trail={[{ name: "Kontakt" }]} />
-  <section class="section">
+  <PageHeader eyebrow="Kontakt" title="Porozmawiajmy o Twoim zleceniu" lead="Zadzwoń, aby omówić zakres prac i umówić termin." trail={[{ name: "Kontakt" }]} />
+
+  <section class="section section--tight">
     <div class="container">
-      <div class="head">
-        <h2>Zadzwoń</h2>
-        <a class="btn" href={phoneHref}>{site.phoneDisplay}</a>
+      <ul class="actions-grid">
+        {
+          actions.map((a) => (
+            <li>
+              <a
+                class:list={["action", { "action--primary": "primary" in a }]}
+                href={a.href}
+                download={"download" in a ? "FACH-Adam-Stando.vcf" : undefined}
+                target={"external" in a ? "_blank" : undefined}
+                rel={"external" in a ? "noopener" : undefined}
+              >
+                <span class="badge"><Icon name={a.icon} /></span>
+                <span class="action__text">
+                  <strong>{a.title}</strong>
+                  <span>{a.text}</span>
+                </span>
+                <Icon name="arrow" size={20} class="action__arrow" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container split">
+      <div class="split__content">
+        <p class="eyebrow eyebrow--left">Przed rozmową</p>
+        <h2 class="title-left">Co warto przygotować</h2>
+        <p class="muted">Dzięki tym informacjom szybciej ustalimy zakres i termin.</p>
+        <ul class="ticks ticks--lg">
+          {checklist.map((c) => <li><Icon name="check" size={18} /><span>{c}</span></li>)}
+        </ul>
       </div>
-      <dl class="rows narrow">
+      <dl class="rows">
         <div><dt>Firma</dt><dd>{site.legalName}</dd></div>
         <div><dt>Telefon</dt><dd><a href={phoneHref}>{site.phoneDisplay}</a></dd></div>
         <div>
@@ -27,6 +78,13 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         </div>
         <div><dt>Obszar działania</dt><dd>Całe Trójmiasto: {site.areas.join(", ")}</dd></div>
       </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHead eyebrow="FAQ" title="Najczęstsze pytania" />
+      <div class="narrow"><Faq items={generalFaq} /></div>
     </div>
   </section>
 </BaseLayout>

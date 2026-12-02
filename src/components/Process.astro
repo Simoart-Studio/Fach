@@ -1,0 +1,15 @@
+---
+import { process } from "../content/faq";
+---
+
+<ol class="steps">
+  {
+    process.map((step, i) => (
+      <li class="step">
+        <span class="step__no">{String(i + 1).padStart(2, "0")}</span>
+        <h3>{step.title}</h3>
+        <p>{step.text}</p>
+      </li>
+    ))
+  }
+</ol>

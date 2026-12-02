@@ -1,33 +1,41 @@
+/* Pływający, zaokrąglony pasek – na starcie wtapia się w ciemny panel */
 .nav {
   position: fixed;
-  inset: 0 0 auto 0;
-  z-index: 50;
+  inset: var(--inset) var(--inset) auto;
+  z-index: 60;
   color: #fff;
+  border-radius: var(--r);
   transition:
     background 0.25s,
     box-shadow 0.25s,
     transform 0.35s ease;
 }
 
+.nav > .container {
+  padding-inline: calc(var(--gap) - var(--inset) + 8px);
+}
+
 .nav--solid,
 .nav.is-solid,
 .nav.is-open {
-  background: var(--dark);
+  background: rgba(13, 27, 51, 0.96);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 
 .nav--solid,
 .nav.is-solid {
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 32px -16px rgba(13, 27, 51, 0.6);
 }
 
 .nav--hidden {
-  transform: translateY(-100%);
+  transform: translateY(calc(-100% - var(--inset) - 4px));
 }
 
 .nav__row {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--gap);
   height: var(--nav-h);
 }
@@ -42,10 +50,14 @@
 
 .nav__side--right {
   justify-content: flex-end;
+  gap: 24px;
 }
 
 .nav__side a:not(.btn) {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   padding: 6px 0;
   opacity: 0.85;
   transition: opacity 0.2s;
@@ -70,20 +82,63 @@
   transform: scaleX(1);
 }
 
+.nav__phone .icon {
+  color: var(--accent-light);
+}
+
+.nav__call {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  color: #fff;
+  background: #2f5aa8;
+  border-radius: 50%;
+}
+
+/* Logo */
 .brand {
-  grid-column: 2;
-  font-size: 1.125rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
   white-space: nowrap;
 }
 
+.brand__mark {
+  flex: none;
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand__name {
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.brand__sub {
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  color: var(--on-dark-muted);
+}
+
+.brand--footer {
+  margin-bottom: 16px;
+  color: var(--on-dark);
+}
+
+/* Burger */
 .burger {
   position: relative;
-  grid-column: 3;
-  justify-self: end;
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
+  margin-left: -12px;
+  margin-right: -8px;
   padding: 0;
   background: none;
   border: 0;
@@ -92,104 +147,160 @@
 
 .burger span {
   position: absolute;
-  left: 10px;
-  right: 10px;
+  left: 13px;
+  right: 13px;
   height: 2px;
   background: #fff;
   transition:
-    transform 0.25s,
-    top 0.25s;
+    transform 0.3s var(--ease),
+    opacity 0.2s,
+    top 0.3s var(--ease);
 }
 
 .burger span:nth-child(1) {
-  top: 17px;
+  top: 16px;
 }
 
 .burger span:nth-child(2) {
-  top: 25px;
+  top: 23px;
+  right: 19px;
+}
+
+.burger span:nth-child(3) {
+  top: 30px;
 }
 
 .burger[aria-expanded="true"] span:nth-child(1) {
-  top: 21px;
+  top: 23px;
   transform: rotate(45deg);
 }
 
 .burger[aria-expanded="true"] span:nth-child(2) {
-  top: 21px;
+  opacity: 0;
+}
+
+.burger[aria-expanded="true"] span:nth-child(3) {
+  top: 23px;
   transform: rotate(-45deg);
 }
 
+/* Menu mobilne – pełny ekran pod paskiem */
 .drawer {
+  position: fixed;
+  inset: calc(var(--nav-h) + var(--inset) + 6px) var(--inset) var(--inset);
+  border-radius: var(--r-lg);
+  z-index: 55;
   display: flex;
   flex-direction: column;
-  max-height: 0;
-  padding: 0 var(--gap);
-  overflow: hidden;
-  visibility: hidden;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 8px var(--gap) calc(24px + var(--safe-b));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: #fff;
   background: var(--dark);
+  opacity: 0;
+  transform: translateY(-12px);
   transition:
-    max-height 0.35s ease,
-    padding 0.35s ease,
-    visibility 0s 0.35s;
+    opacity 0.25s ease,
+    transform 0.3s var(--ease);
 }
 
-.nav.is-open .drawer {
-  max-height: 420px;
-  padding-top: 8px;
-  padding-bottom: 24px;
-  visibility: visible;
-  transition:
-    max-height 0.35s ease,
-    padding 0.35s ease,
-    visibility 0s;
+.drawer.is-open {
+  opacity: 1;
+  transform: none;
 }
 
-.drawer a {
-  padding: 14px 0;
+.drawer[hidden] {
+  display: none;
+}
+
+.drawer__nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer__nav > a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+  font-size: 1.375rem;
   font-weight: 500;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.callbar {
-  position: fixed;
-  inset: auto 0 0;
-  z-index: 40;
+.drawer__nav > a .icon {
+  color: var(--accent-light);
+  opacity: 0.7;
+}
+
+.drawer__nav a[aria-current="page"] {
+  color: var(--accent-light);
+}
+
+.drawer__sub {
+  display: grid;
+  gap: 2px;
+  padding: 8px 0 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.drawer__sub a {
   display: flex;
   align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding-left: 4px;
+  color: var(--on-dark-muted);
+}
+
+.drawer__sub .icon {
+  color: var(--accent-light);
+}
+
+.drawer__foot {
+  display: grid;
+  gap: 10px;
+}
+
+.drawer__addr {
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  height: 56px;
-  font-weight: 500;
-  color: #fff;
-  background: var(--accent);
-  transform: translateY(100%);
-  transition: transform 0.3s ease;
-}
-
-.callbar.is-shown {
-  transform: none;
-}
-
-.callbar.is-covered {
-  transform: translateY(100%);
-}
-
-@media (min-width: 600px) {
-  .callbar {
-    display: none;
-  }
+  gap: 8px;
+  min-height: 44px;
+  font-size: 0.875rem;
+  color: var(--on-dark-muted);
 }
 
 @media (min-width: 960px) {
+  .nav__row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+  }
+
   .nav__side {
     display: flex;
   }
 
   .brand {
-    font-size: 1.375rem;
+    grid-column: 2;
+  }
+
+  .brand__name {
+    font-size: 1.25rem;
   }
 
   .burger,
-  .drawer {
+  .drawer,
+  .nav__call {
+    display: none;
+  }
+}
+
+@media (max-width: 359px) {
+  .brand__sub {
     display: none;
   }
 }

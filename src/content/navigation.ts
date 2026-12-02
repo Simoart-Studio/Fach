@@ -5,3 +5,4 @@ export const navLeft = [
 ] as const;
 
 export const navContact = { label: "Kontakt", href: "/kontakt" } as const;
+

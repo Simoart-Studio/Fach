@@ -1,10 +1,16 @@
 ---
+import CallCard from "../../components/CallCard.astro";
+import Faq from "../../components/Faq.astro";
 import Gallery from "../../components/Gallery.astro";
 import PageHeader from "../../components/PageHeader.astro";
+import Process from "../../components/Process.astro";
+import SectionHead from "../../components/SectionHead.astro";
 import ServiceCard from "../../components/ServiceCard.astro";
 import { services } from "../../content/services";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { byName, photos } from "../../lib/photos";
+import { plural } from "../../lib/plural";
+import { faqSchema, serviceSchema } from "../../lib/structuredData";
 
 export function getStaticPaths() {
   return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
@@ -12,6 +18,7 @@ export function getStaticPaths() {
 const { service } = Astro.props;
 const others = services.filter((s) => s.slug !== service.slug);
 const items = photos.filter((p) => p.service === service.slug);
+const base = Astro.site ?? new URL(Astro.url.origin);
 ---
 
 <BaseLayout
@@ -19,35 +26,57 @@ const items = photos.filter((p) => p.service === service.slug);
   title={service.metaTitle}
   description={service.metaDescription}
   trail={[{ name: "Usługi", path: "/uslugi" }, { name: service.title, path: `/uslugi/${service.slug}` }]}
+  schemas={[serviceSchema(base, service), faqSchema(service.faq)]}
 >
   <PageHeader
+    eyebrow={service.short}
     title={service.title}
     lead={service.intro}
     trail={[{ name: "Usługi", href: "/uslugi" }, { name: service.title }]}
     image={byName(service.image)}
   />
+
   <section class="section">
-    <div class="container">
-      <div class="head"><h2>Zakres</h2></div>
-      <dl class="rows narrow">
-        {service.items.map((item) => <div><dt>{item.title}</dt><dd>{item.text}</dd></div>)}
-      </dl>
+    <div class="container aside-layout">
+      <div>
+        <SectionHead eyebrow="Zakres" title="Co obejmuje usługa" />
+        <dl class="rows rows--numbered">
+          {service.items.map((item) => <div><dt>{item.title}</dt><dd>{item.text}</dd></div>)}
+        </dl>
+      </div>
+      <div class="aside-layout__side"><CallCard /></div>
     </div>
   </section>
+
   {
     items.length > 0 && (
       <section class="section section--alt">
         <div class="container">
-          <div class="head"><h2>Realizacje</h2></div>
+          <SectionHead eyebrow="Portfolio" title="Realizacje" lead={`${plural(items.length, "zdjęcie", "zdjęcia", "zdjęć")} z wykonanych prac.`} />
           <Gallery items={items} columns={items.length >= 4 ? 4 : items.length === 3 ? 3 : 2} />
         </div>
       </section>
     )
   }
+
+  <section class="section section--dark">
+    <div class="container">
+      <SectionHead eyebrow="Współpraca" title="Jak pracuję" />
+      <Process />
+    </div>
+  </section>
+
   <section class="section">
     <div class="container">
-      <div class="head"><h2>Pozostałe usługi</h2></div>
-      <div class="grid grid--3">
+      <SectionHead eyebrow="FAQ" title="Pytania o usługę" />
+      <div class="narrow"><Faq items={service.faq} /></div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <SectionHead eyebrow="Zobacz też" title="Pozostałe usługi" />
+      <div class="grid grid--2">
         {others.map((s) => <ServiceCard service={s} />)}
       </div>
     </div>

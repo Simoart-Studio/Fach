@@ -39,6 +39,9 @@ export const photos: Photo[] = [
   { name: "techniczne-modul-01", category: "Instalacje techniczne", service: "spawalnictwo", alt: "Aluminiowa obudowa modułu z armaturą i rurociągami" },
   { name: "techniczne-maszynownia-02", category: "Instalacje techniczne", service: "spawalnictwo", alt: "Rurociągi z kołnierzami w maszynowni" },
   { name: "techniczne-modul-02", category: "Instalacje techniczne", service: "spawalnictwo", alt: "Zawory i rurociągi w konstrukcji modułu technicznego" },
+  { name: "kotlownia-kociol-01", category: "Kotłownie i węzły", service: "instalacje-hydrauliczne", alt: "Kotłownia z kotłem, zasobnikiem i rozprowadzeniem instalacji" },
+  { name: "podlogowka-petle-03", category: "Ogrzewanie podłogowe", service: "instalacje-hydrauliczne", alt: "Pętle ogrzewania podłogowego z rozdzielaczem przy ścianie" },
+  { name: "techniczne-maszynownia-03", category: "Instalacje techniczne", service: "spawalnictwo", alt: "Rurociągi i armatura w maszynowni" },
   { name: "techniczne-scienna-02", category: "Instalacje techniczne", service: "spawalnictwo", alt: "Instalacja z manometrami i filtrem na ścianie" },
 ];
 

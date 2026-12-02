@@ -1,0 +1,18 @@
+---
+import { phoneHref, smsHref } from "../content/site";
+import Icon from "./Icon.astro";
+
+interface Props {
+  title?: string;
+  text?: string;
+}
+const { title = "Masz pytanie o zakres prac?", text = "Zadzwoń – omówimy szczegóły i ustalimy termin." } = Astro.props;
+---
+
+<aside class="callcard">
+  <p class="eyebrow eyebrow--left">Kontakt</p>
+  <p class="callcard__title">{title}</p>
+  <p class="callcard__text">{text}</p>
+  <a class="btn btn--block" href={phoneHref}><Icon name="phone" size={20} />Zadzwoń</a>
+  <a class="btn btn--block btn--outline" href={smsHref}><Icon name="sms" size={20} />Wyślij SMS</a>
+</aside>

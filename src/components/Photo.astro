@@ -1,0 +1,27 @@
+---
+import { Image } from "astro:assets";
+import { photo } from "../lib/photos";
+
+/** Responsywne zdjęcie z galerii: srcset + sizes, by telefon nie pobierał większych plików niż trzeba. */
+interface Props {
+  name: string;
+  alt: string;
+  sizes?: string;
+  eager?: boolean;
+  class?: string;
+}
+const { name, alt, sizes = "(min-width: 960px) 400px, 100vw", eager = false, class: cls } = Astro.props;
+const src = photo(name);
+const widths = [240, 360, src.width].filter((w, i, a) => w <= src.width && a.indexOf(w) === i);
+---
+
+<Image
+  class={cls}
+  src={src}
+  alt={alt}
+  widths={widths}
+  sizes={sizes}
+  loading={eager ? "eager" : "lazy"}
+  decoding="async"
+  fetchpriority={eager ? "high" : undefined}
+/>

@@ -1,12 +1,16 @@
 ---
-import { Image } from "astro:assets";
+import Photo from "../components/Photo.astro";
 import PageHeader from "../components/PageHeader.astro";
+import Process from "../components/Process.astro";
+import Reasons from "../components/Reasons.astro";
+import SectionHead from "../components/SectionHead.astro";
 import { services } from "../content/services";
 import { site } from "../content/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { byName, photo } from "../lib/photos";
+import { byName } from "../lib/photos";
 
 const about = byName("kotlownia-miedz-01");
+const second = byName("pex-szkielet-01");
 ---
 
 <BaseLayout
@@ -15,23 +19,58 @@ const about = byName("kotlownia-miedz-01");
   description="FACH Usługi Hydrauliczne i Przyłącza Gazowe Adam Stando. Firma z Kościerzyny działająca od 2019 roku, obsługująca całe Trójmiasto."
   trail={[{ name: "O firmie", path: "/o-firmie" }]}
 >
-  <PageHeader title="O firmie" lead={`Działam od ${site.founded} roku. Siedziba firmy mieści się w Kościerzynie, zlecenia realizuję na terenie całego Trójmiasta.`} trail={[{ name: "O firmie" }]} />
+  <PageHeader
+    eyebrow={`Od ${site.foundedYear} roku`}
+    title="O firmie"
+    lead={`Działam od ${site.founded} roku. Siedziba firmy mieści się w Kościerzynie, zlecenia realizuję na terenie całego Trójmiasta.`}
+    trail={[{ name: "O firmie" }]}
+    image={about}
+  />
+
+  <section class="section">
+    <div class="container split">
+      <div class="frame">
+        <Photo name={second.name} alt={second.alt} sizes="(min-width: 960px) 460px, 100vw" />
+      </div>
+      <div class="split__content">
+        <p class="eyebrow eyebrow--left">Kim jestem</p>
+        <h2 class="title-left">{site.owner}</h2>
+        <p class="muted">
+          Firmę {site.name} prowadzę osobiście. Zajmuję się instalacjami hydraulicznymi, przyłączami gazowymi
+          i spawalnictwem – dzięki temu wiele prac mogę wykonać kompleksowo, bez angażowania kolejnych wykonawców.
+        </p>
+        <p class="muted">
+          Z klientem rozmawiam bezpośrednio: od ustalenia zakresu, przez termin, aż po odbiór gotowej pracy.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <SectionHead eyebrow="Wartości" title="Na czym możesz polegać" />
+      <Reasons />
+    </div>
+  </section>
+
   <section class="section">
     <div class="container">
-      <div class="head"><h2>Dane firmy</h2></div>
-      <div class="split">
-        <div class="frame">
-          <Image src={photo(about.name)} alt={about.alt} />
-        </div>
-        <dl class="rows">
+      <SectionHead eyebrow="Rejestr" title="Dane firmy" />
+      <dl class="rows narrow">
         <div><dt>Nazwa</dt><dd>{site.legalName}</dd></div>
         <div><dt>Właściciel</dt><dd>{site.owner}</dd></div>
         <div><dt>Siedziba</dt><dd>{site.address.street}, {site.address.postalCode} {site.address.city}</dd></div>
         <div><dt>Działalność od</dt><dd>{site.founded} r.</dd></div>
         <div><dt>Zakres</dt><dd>{services.map((s) => s.title).join(", ")}</dd></div>
         <div><dt>Obszar działania</dt><dd>Całe Trójmiasto: {site.areas.join(", ")}</dd></div>
-        </dl>
-      </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container">
+      <SectionHead eyebrow="Współpraca" title="Jak pracuję" />
+      <Process />
     </div>
   </section>
 </BaseLayout>
