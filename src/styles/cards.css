@@ -3,7 +3,6 @@
   padding: 8px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--r-lg);
   box-shadow: var(--shadow);
 }
 
@@ -11,12 +10,11 @@
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: calc(var(--r-lg) - 8px);
 }
 
 .frame--dark {
   background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(143, 176, 230, 0.22);
+  border-color: rgba(200, 204, 210, 0.22);
   box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.6);
 }
 
@@ -28,7 +26,6 @@
   padding: 24px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--r-lg);
   transition:
     border-color 0.25s,
     transform 0.25s,
@@ -63,7 +60,6 @@
 
 .card__img {
   position: relative;
-  border-radius: calc(var(--r-lg) - 8px);
   background: var(--alt);
 }
 
@@ -71,7 +67,6 @@
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
-  border-radius: calc(var(--r-lg) - 8px);
 }
 
 .card__body {
@@ -79,21 +74,16 @@
   flex: 1;
   flex-direction: column;
   gap: 10px;
-  padding: 40px 16px 16px;
+  padding: 20px 16px 16px;
 }
 
 .card__body h3 {
   font-size: 1.25rem;
 }
 
-.card .ticks {
-  margin-top: 6px;
-  margin-bottom: 8px;
-}
-
 @media (min-width: 600px) {
   .card__body {
-    padding: 44px 20px 20px;
+    padding: 24px 20px 20px;
   }
 }
 

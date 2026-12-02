@@ -1,13 +1,8 @@
 ---
-import CallCard from "../../components/CallCard.astro";
-import Icon from "../../components/Icon.astro";
 import PageHeader from "../../components/PageHeader.astro";
-import Photo from "../../components/Photo.astro";
-import Process from "../../components/Process.astro";
-import SectionHead from "../../components/SectionHead.astro";
+import ServiceCard from "../../components/ServiceCard.astro";
 import { services } from "../../content/services";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { byName } from "../../lib/photos";
 ---
 
 <BaseLayout
@@ -16,49 +11,10 @@ import { byName } from "../../lib/photos";
   description="Instalacje hydrauliczne, przyłącza gazowe oraz spawanie TIG, MIG, autogenem i elektrycznie. Gdańsk, Gdynia, Sopot."
   trail={[{ name: "Usługi", path: "/uslugi" }]}
 >
-  <PageHeader
-    eyebrow="Oferta"
-    title="Usługi"
-    lead="Instalacje hydrauliczne, przyłącza gazowe i spawalnictwo na terenie całego Trójmiasta."
-    trail={[{ name: "Usługi" }]}
-  >
-    <ul class="jump">
-      {services.map((s) => <li><a href={`#${s.slug}`}><Icon name={s.icon} size={18} />{s.short}</a></li>)}
-    </ul>
-  </PageHeader>
-
-  {
-    services.map((s, i) => {
-      const img = byName(s.image);
-      return (
-        <section class:list={["section", "service", { "section--alt": i % 2 === 1 }]} id={s.slug}>
-          <div class:list={["container", "split", { "split--rev": i % 2 === 1 }]}>
-            <div class="frame">
-              <Photo name={img.name} alt={img.alt} sizes="(min-width: 960px) 460px, 100vw" />
-            </div>
-            <div class="split__content">
-              <p class="eyebrow eyebrow--left">{String(i + 1).padStart(2, "0")} · {s.short}</p>
-              <h2 class="title-left">{s.title}</h2>
-              <p class="muted">{s.intro}</p>
-              <ul class="ticks ticks--lg">
-                {s.items.map((it) => <li><Icon name="check" size={18} /><span><strong>{it.title}</strong> – {it.text}</span></li>)}
-              </ul>
-              <a class="btn" href={`/uslugi/${s.slug}`}>Szczegóły i realizacje<Icon name="arrow" size={20} /></a>
-            </div>
-          </div>
-        </section>
-      );
-    })
-  }
-
-  <section class="section section--dark">
-    <div class="container">
-      <SectionHead eyebrow="Współpraca" title="Jak pracuję" />
-      <Process />
-    </div>
-  </section>
-
+  <PageHeader title="Usługi" lead="Instalacje hydrauliczne, przyłącza gazowe i spawalnictwo na terenie całego Trójmiasta." trail={[{ name: "Usługi" }]} />
   <section class="section">
-    <div class="container narrow"><CallCard title="Nie wiesz, której usługi potrzebujesz?" text="Opisz problem przez telefon – podpowiem rozwiązanie i zakres prac." /></div>
+    <div class="container grid grid--3">
+      {services.map((s) => <ServiceCard service={s} />)}
+    </div>
   </section>
 </BaseLayout>

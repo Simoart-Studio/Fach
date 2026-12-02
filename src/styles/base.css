@@ -1,25 +1,23 @@
 :root {
-  --bg: #faf7f0;
-  --alt: #f1ece0;
+  --bg: #f3f2ef;
+  --alt: #e8e6e1;
   --surface: #ffffff;
-  --ink: #0e1a24;
-  --muted: #56626b;
-  --line: #e2dccd;
-  --dark: #0d1b33;
-  --dark-2: #13264a;
-  --accent: #1e3f7a;
-  --accent-hover: #162f5e;
-  --accent-light: #8fb0e6;
-  --button: var(--accent);
-  --button-hover: var(--accent-hover);
-  --on-dark: #eef3fb;
-  --on-dark-muted: #b9c6dc;
-  --band: rgba(30, 63, 122, 0.08);
+  --ink: #141619;
+  --muted: #5b6067;
+  --line: #d8d5ce;
+  --dark: #16181b;
+  --dark-2: #202328;
+  --accent: #c2410c;
+  --accent-hover: #9a3412;
+  --accent-light: #ff922b;
+  --spark: #f76707;
+  --button: var(--spark);
+  --button-hover: #ff7f24;
+  --button-ink: #16181b;
+  --on-dark: #f2f1ee;
+  --on-dark-muted: #aeb2b8;
   --frame-line: var(--accent);
   --nav-h: 64px;
-  --r-sm: 12px;
-  --r: 18px;
-  --r-lg: 28px;
   --inset: 8px;
   --safe-b: env(safe-area-inset-bottom, 0px);
   --gap: 16px;
@@ -27,7 +25,7 @@
   --container: 1200px;
   --font: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --shadow: 0 18px 40px -18px rgba(13, 27, 51, 0.35);
+  --shadow: 0 18px 40px -18px rgba(22, 24, 27, 0.35);
 }
 
 @media (min-width: 600px) {
@@ -42,7 +40,6 @@
   :root {
     --nav-h: 80px;
     --inset: 16px;
-    --r-lg: 36px;
     --section-y: 112px;
   }
 }
@@ -173,50 +170,6 @@ h3 {
   color: var(--muted);
 }
 
-/* Etykieta nad nagłówkiem: mała, wersaliki, kreski po bokach */
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-.eyebrow::before,
-.eyebrow::after {
-  content: "";
-  width: 24px;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.6;
-}
-
-.eyebrow--left::after {
-  display: none;
-}
-
-.eyebrow--pill {
-  gap: 8px;
-  padding: 8px 14px;
-  color: var(--on-dark);
-  border-radius: 999px;
-  letter-spacing: 0.08em;
-  background: rgba(143, 176, 230, 0.12);
-  border: 1px solid rgba(143, 176, 230, 0.35);
-}
-
-.eyebrow--pill::before,
-.eyebrow--pill::after {
-  display: none;
-}
-
-.eyebrow--pill .icon {
-  color: var(--accent-light);
-}
-
 /* Przyciski – min. 48px wysokości (cel dotykowy) */
 .btn {
   display: inline-flex;
@@ -229,10 +182,9 @@ h3 {
   font-weight: 600;
   line-height: 1.2;
   text-align: center;
-  color: #fff;
+  color: var(--button-ink);
   background: var(--button);
   border: 1px solid var(--button);
-  border-radius: var(--r-sm);
   cursor: pointer;
   transition:
     background 0.2s,
@@ -265,6 +217,7 @@ h3 {
 }
 
 .btn--ghost {
+  color: #fff;
   background: transparent;
   border-color: rgba(255, 255, 255, 0.5);
 }
@@ -295,7 +248,7 @@ h3 {
   .btn:hover {
     background: var(--button-hover);
     border-color: var(--button-hover);
-    box-shadow: 0 10px 24px -12px rgba(13, 27, 51, 0.55);
+    box-shadow: 0 10px 24px -12px rgba(22, 24, 27, 0.55);
   }
 
   .btn:hover .icon:last-child:not(:first-child) {

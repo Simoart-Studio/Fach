@@ -2,8 +2,6 @@
 import Gallery from "../components/Gallery.astro";
 import PageHeader from "../components/PageHeader.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { photos } from "../lib/photos";
-import { plural } from "../lib/plural";
 ---
 
 <BaseLayout
@@ -12,13 +10,8 @@ import { plural } from "../lib/plural";
   description="Zdjęcia wykonanych instalacji hydraulicznych, kotłowni, ogrzewania podłogowego, przyłączy gazowych i prac spawalniczych."
   trail={[{ name: "Realizacje", path: "/realizacje" }]}
 >
-  <PageHeader
-    eyebrow="Portfolio"
-    title="Realizacje"
-    lead={`Przykłady wykonanych prac – ${plural(photos.length, "zdjęcie", "zdjęcia", "zdjęć")}. Wybierz kategorię i dotknij zdjęcia, aby je powiększyć.`}
-    trail={[{ name: "Realizacje" }]}
-  />
-  <section class="section section--tight">
+  <PageHeader title="Realizacje" lead="Przykłady wykonanych prac." trail={[{ name: "Realizacje" }]} />
+  <section class="section">
     <div class="container"><Gallery filter columns={3} /></div>
   </section>
 </BaseLayout>

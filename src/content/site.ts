@@ -25,7 +25,6 @@ const phoneDigits = site.phone.replace(/\s/g, "");
 
 export const phoneHref = `tel:${phoneDigits}`;
 export const smsHref = `sms:${phoneDigits}`;
-export const vcardHref = "/kontakt.vcf";
 export const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
   `${site.address.street}, ${site.address.postalCode} ${site.address.city}`,
 )}`;

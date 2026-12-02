@@ -12,17 +12,6 @@
   transform: none;
 }
 
-.js .rv h2::before,
-.js .rv h2::after {
-  transform: scaleX(0);
-}
-
-.js .rv.is-in h2::before,
-.js .rv.is-in h2::after {
-  transform: scaleX(1);
-  transition: transform 0.9s ease 0.2s;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

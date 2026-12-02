@@ -5,11 +5,10 @@ import Photo from "./Photo.astro";
 interface Props {
   title: string;
   lead?: string;
-  eyebrow?: string;
   trail?: { name: string; href?: string }[];
   image?: PhotoT;
 }
-const { title, lead, eyebrow, trail = [], image } = Astro.props;
+const { title, lead, trail = [], image } = Astro.props;
 ---
 
 <section class:list={["page-head", { "page-head--photo": image }]}>
@@ -27,10 +26,8 @@ const { title, lead, eyebrow, trail = [], image } = Astro.props;
           </nav>
         )
       }
-      {eyebrow && <p class="eyebrow eyebrow--left">{eyebrow}</p>}
       <h1>{title}</h1>
       {lead && <p class="page-head__lead">{lead}</p>}
-      <slot />
     </div>
     {
       image && (

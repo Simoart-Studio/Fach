@@ -1,4 +1,3 @@
-import type { FaqItem } from "../content/faq";
 import { services, type Service } from "../content/services";
 import { site } from "../content/site";
 
@@ -74,18 +73,6 @@ export function serviceSchema(base: URL, service: Service): Schema {
         itemOffered: { "@type": "Service", name: i.title, description: i.text },
       })),
     },
-  };
-}
-
-export function faqSchema(items: FaqItem[]): Schema {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: items.map((i) => ({
-      "@type": "Question",
-      name: i.q,
-      acceptedAnswer: { "@type": "Answer", text: i.a },
-    })),
   };
 }
 

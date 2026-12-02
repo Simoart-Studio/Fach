@@ -1,22 +1,15 @@
 ---
-import Faq from "../components/Faq.astro";
 import Gallery from "../components/Gallery.astro";
 import Icon from "../components/Icon.astro";
 import Photo from "../components/Photo.astro";
-import Process from "../components/Process.astro";
-import Reasons from "../components/Reasons.astro";
 import SectionHead from "../components/SectionHead.astro";
 import ServiceCard from "../components/ServiceCard.astro";
-import { generalFaq } from "../content/faq";
 import { services } from "../content/services";
 import { phoneHref, site } from "../content/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { byName } from "../lib/photos";
-import { faqSchema } from "../lib/structuredData";
 
 const heroPanels = ["gaz-przylacze-01", "kotlownia-miedz-01", "podlogowka-petle-01", "techniczne-maszynownia-01"];
-const heroMain = byName("kotlownia-zasobnik-01");
-const heroSide = byName("podlogowka-rozdzielacz-01");
 const welding = services.find((s) => s.slug === "spawalnictwo")!;
 const weldingPhoto = byName("techniczne-modul-01");
 const featured = ["kotlownia-zasobnik-01", "podlogowka-rozdzielacz-01", "kanalizacja-piwnica-01", "pex-szkielet-01"].map(byName);
@@ -24,85 +17,44 @@ const featured = ["kotlownia-zasobnik-01", "podlogowka-rozdzielacz-01", "kanaliz
 
 <BaseLayout
   cta
-  overlay
   title="FACH Adam Stando – hydraulik, przyłącza gazowe, spawanie | Trójmiasto"
   description="Instalacje hydrauliczne, przyłącza gazowe oraz spawanie TIG, MIG, autogenem i elektrycznie. Gdańsk, Gdynia, Sopot. FACH Adam Stando, Kościerzyna."
-  schemas={[faqSchema(generalFaq)]}
 >
   <section class="hero">
     <div class="hero__panels" aria-hidden="true">
-      {heroPanels.map((n) => <Photo name={n} alt="" sizes="(min-width: 960px) 25vw, 50vw" />)}
+      {heroPanels.map((n, i) => <Photo name={n} alt="" eager={i < 2} sizes="(min-width: 960px) 25vw, 50vw" />)}
     </div>
     <div class="container hero__inner">
-      <h1 class="hero__title"><span>Fachowe usługi</span> <span>hydrauliczne</span></h1>
-      <div class="hero__collage" aria-hidden="true">
-        <div class="frame frame--dark hero__photo">
-          <Photo name={heroMain.name} alt="" eager sizes="(min-width: 960px) 560px, 80vw" />
-        </div>
-        <div class="frame frame--dark hero__photo hero__photo--small">
-          <Photo name={heroSide.name} alt="" sizes="(min-width: 960px) 260px, 45vw" />
-        </div>
-      </div>
-      <div class="hero__note">
-        <p class="hero__lead">
-          Instalacje hydrauliczne, przyłącza gazowe i spawalnictwo na terenie całego Trójmiasta. Jeden wykonawca – od
-          telefonu do odbioru.
-        </p>
-      </div>
+      <h1>Fachowe usługi hydrauliczne</h1>
+      <p>Instalacje hydrauliczne, przyłącza gazowe i spawalnictwo. Obsługuję całe Trójmiasto.</p>
       <div class="hero__cta">
         <a class="btn btn--lg" href={phoneHref}><Icon name="phone" size={20} />Zadzwoń</a>
-        <a class="btn btn--lg btn--ghost" href="/uslugi">Zobacz usługi<Icon name="arrow" size={20} /></a>
+        <a class="btn btn--lg btn--ghost" href="/uslugi">Zobacz usługi</a>
       </div>
     </div>
   </section>
 
-  <nav class="container scopes" aria-label="Zakres działań">
-    <ul class="scopes__card">
-      {
-        services.map((s) => (
-          <li>
-            <a class="scope" href={`/uslugi/${s.slug}`}>
-              <span class="scope__icon"><Icon name={s.icon} size={26} /></span>
-              <span class="scope__text">
-                <strong><span class="scope__short">{s.short}</span><span class="scope__full">{s.title}</span></strong>
-                <span class="scope__desc">{s.summary}</span>
-              </span>
-              <Icon name="arrow" size={20} class="scope__arrow" />
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </nav>
-
-  <section class="section" id="uslugi">
+  <section class="section">
     <div class="container">
-      <SectionHead eyebrow="Oferta" title="Usługi" lead="Trzy obszary prac – każdy z osobną podstroną i pełnym zakresem." />
+      <SectionHead title="Usługi" />
       <div class="grid grid--3">
         {services.map((s) => <ServiceCard service={s} />)}
       </div>
     </div>
   </section>
 
-  <section class="section section--alt">
-    <div class="container">
-      <SectionHead eyebrow="Dlaczego FACH" title="Fachowo i bez pośredników" lead={`Od ${site.foundedYear} roku na własny rachunek – instalacje, gaz i spawanie w jednych rękach.`} />
-      <Reasons />
-    </div>
-  </section>
-
   <section class="section section--dark">
     <div class="container">
-      <SectionHead eyebrow="Specjalizacja" title="Spawalnictwo" lead="Cztery metody spawania, dobierane do materiału i rodzaju połączenia." />
+      <SectionHead title="Spawalnictwo" lead="Cztery metody spawania, dobierane do materiału i rodzaju połączenia." />
       <div class="split">
         <div class="frame frame--dark">
           <Photo name={weldingPhoto.name} alt={weldingPhoto.alt} sizes="(min-width: 960px) 460px, 100vw" />
         </div>
         <div class="split__content">
-          <dl class="rows rows--numbered">
+          <dl class="rows">
             {welding.items.map((m) => <div><dt>{m.title}</dt><dd>{m.text}</dd></div>)}
           </dl>
-          <a class="btn btn--ghost" href="/uslugi/spawalnictwo">Szczegóły spawalnictwa<Icon name="arrow" size={20} /></a>
+          <a class="btn btn--ghost" href="/uslugi/spawalnictwo">Szczegóły</a>
         </div>
       </div>
     </div>
@@ -110,33 +62,19 @@ const featured = ["kotlownia-zasobnik-01", "podlogowka-rozdzielacz-01", "kanaliz
 
   <section class="section">
     <div class="container">
-      <SectionHead eyebrow="Portfolio" title="Realizacje" lead="Wybrane prace – kotłownie, ogrzewanie podłogowe, kanalizacja i instalacje wodne." />
+      <SectionHead title="Realizacje" />
       <Gallery items={featured} columns={4} />
-      <p class="more"><a class="btn btn--outline" href="/realizacje">Wszystkie realizacje<Icon name="arrow" size={20} /></a></p>
-    </div>
-  </section>
-
-  <section class="section section--alt">
-    <div class="container">
-      <SectionHead eyebrow="Współpraca" title="Jak pracuję" lead="Prosty proces w czterech krokach – wiesz, czego się spodziewać." />
-      <Process />
+      <p class="more"><a class="btn btn--outline" href="/realizacje">Wszystkie realizacje</a></p>
     </div>
   </section>
 
   <section class="section section--dark">
     <div class="container">
-      <SectionHead eyebrow="Zasięg" title="Obszar działania" lead="Realizuję zlecenia na terenie całego Trójmiasta. Siedziba firmy znajduje się w Kościerzynie." />
+      <SectionHead title="Obszar działania" lead="Realizuję zlecenia na terenie całego Trójmiasta. Siedziba firmy znajduje się w Kościerzynie." />
       <ul class="areas">
-        {site.areas.map((a) => <li><Icon name="pin" size={20} />{a}</li>)}
-        <li class="areas__home"><Icon name="home" size={20} />{site.address.city}<small>siedziba</small></li>
+        {site.areas.map((a) => <li>{a}</li>)}
+        <li>{site.address.city} – siedziba</li>
       </ul>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <SectionHead eyebrow="FAQ" title="Najczęstsze pytania" />
-      <div class="narrow"><Faq items={generalFaq} /></div>
     </div>
   </section>
 </BaseLayout>

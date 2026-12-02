@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import { navLeft } from "../content/navigation";
 import { services } from "../content/services";
-import { mapsHref, phoneHref, site, smsHref } from "../content/site";
+import { mapsHref, phoneHref, site } from "../content/site";
 import { photo } from "../lib/photos";
 import Brand from "./Brand.astro";
 import Icon from "./Icon.astro";
@@ -19,12 +19,8 @@ const { cta = false } = Astro.props;
     cta && (
       <div class="container">
         <div class="footer__cta">
-          <p class="eyebrow">Bezpłatna rozmowa</p>
           <h2>Zadzwoń – omówię zakres prac i ustalę termin.</h2>
-          <div class="footer__actions">
-            <a class="btn" href={phoneHref}><Icon name="phone" size={20} />Zadzwoń</a>
-            <a class="btn btn--ghost" href={smsHref}><Icon name="sms" size={20} />Wyślij SMS</a>
-          </div>
+          <a class="btn btn--lg" href={phoneHref}><Icon name="phone" size={20} />Zadzwoń</a>
         </div>
       </div>
     )
@@ -35,7 +31,6 @@ const { cta = false } = Astro.props;
         <div class="footer__about">
           <Brand class="brand--footer" />
           <p>{site.legalName}</p>
-          <p>Działam od {site.foundedYear} r. · {site.areas.join(", ")}</p>
         </div>
         <div>
           <h3>Usługi</h3>
