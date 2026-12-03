@@ -4,6 +4,8 @@ import { navLeft } from "../content/navigation";
 import { services } from "../content/services";
 import { mapsHref, phoneHref, site } from "../content/site";
 import { photo } from "../lib/photos";
+import Brand from "./Brand.astro";
+import Icon from "./Icon.astro";
 
 interface Props {
   cta?: boolean;
@@ -12,12 +14,12 @@ const { cta = false } = Astro.props;
 ---
 
 <footer class="footer">
-  <Image class="footer__bg" src={photo("podlogowka-petle-01")} alt="" />
+  <Image class="footer__bg" src={photo("podlogowka-petle-01")} alt="" widths={[360, 422]} sizes="100vw" loading="lazy" />
   {
     cta && (
       <div class="container footer__cta">
         <h2>Zadzwoń – omówię zakres prac i ustalę termin.</h2>
-        <a class="btn" href={phoneHref}>Zadzwoń: {site.phoneDisplay}</a>
+        <a class="btn btn--call" href={phoneHref}><Icon name="phone" size={20} />Zadzwoń: {site.phoneDisplay}</a>
       </div>
     )
   }
@@ -25,7 +27,7 @@ const { cta = false } = Astro.props;
     <div class="footer__frame">
       <div class="footer__grid">
         <div>
-          <a class="footer__brand" href="/">{site.name}</a>
+          <Brand class="brand--footer" />
           <p>{site.legalName}</p>
         </div>
         <div>
@@ -43,11 +45,12 @@ const { cta = false } = Astro.props;
         </div>
         <div>
           <h3>Kontakt</h3>
-          <ul>
-            <li><a href={phoneHref}>{site.phoneDisplay}</a></li>
+          <ul class="footer__contact">
+            <li><a href={phoneHref}><Icon name="phone" size={18} />{site.phoneDisplay}</a></li>
             <li>
               <a href={mapsHref} rel="noopener" target="_blank">
-                {site.address.street}<br />{site.address.postalCode} {site.address.city}
+                <Icon name="pin" size={18} />
+                <span>{site.address.street}<br />{site.address.postalCode} {site.address.city}</span>
               </a>
             </li>
           </ul>

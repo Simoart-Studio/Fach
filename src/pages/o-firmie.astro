@@ -1,11 +1,11 @@
 ---
-import { Image } from "astro:assets";
+import Photo from "../components/Photo.astro";
 import PageHeader from "../components/PageHeader.astro";
 import { about, advantages } from "../content/home";
 import { services } from "../content/services";
 import { site } from "../content/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { byName, photo } from "../lib/photos";
+import { byName } from "../lib/photos";
 
 const aboutPhoto = byName("kotlownia-miedz-02");
 ---
@@ -38,7 +38,7 @@ const aboutPhoto = byName("kotlownia-miedz-02");
       <div class="head"><h2>Dane firmy</h2></div>
       <div class="split">
         <div class="frame">
-          <Image src={photo(aboutPhoto.name)} alt={aboutPhoto.alt} />
+          <Photo name={aboutPhoto.name} alt={aboutPhoto.alt} />
         </div>
         <dl class="rows">
         <div><dt>Nazwa</dt><dd>{site.legalName}</dd></div>

@@ -1,7 +1,7 @@
 ---
-import { Image } from "astro:assets";
 import type { Service } from "../content/services";
-import { byName, photo } from "../lib/photos";
+import { byName } from "../lib/photos";
+import Photo from "./Photo.astro";
 
 interface Props {
   service: Service;
@@ -12,7 +12,7 @@ const img = byName(service.image);
 
 <a class="card card--photo" href={`/uslugi/${service.slug}`}>
   <div class="card__img">
-    <Image src={photo(img.name)} alt={img.alt} />
+    <Photo name={img.name} alt={img.alt} sizes="(min-width: 960px) 380px, (min-width: 640px) 50vw, 100vw" />
   </div>
   <div class="card__body">
     <h3>{service.title}</h3>

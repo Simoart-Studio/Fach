@@ -1,6 +1,8 @@
 ---
-import { getImage, Image } from "astro:assets";
+import { getImage } from "astro:assets";
 import Gallery from "../components/Gallery.astro";
+import Icon from "../components/Icon.astro";
+import Photo from "../components/Photo.astro";
 import ServiceCard from "../components/ServiceCard.astro";
 import { about, steps } from "../content/home";
 import { services } from "../content/services";
@@ -53,9 +55,7 @@ const featured = [
       <p>{site.areaLabel}. Od 2019 roku.</p>
       <div class="hero__cta">
         <a class="btn btn--call" href={phoneHref}>
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-            <path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z" />
-          </svg>
+          <Icon name="phone" size={20} />
           Zadzwoń: {site.phoneDisplay}
         </a>
         <a class="btn btn--ghost" href="/uslugi">Zobacz usługi</a>
@@ -70,7 +70,7 @@ const featured = [
       </div>
       <div class="split">
         <div class="frame">
-          <Image src={photo(aboutPhoto.name)} alt={aboutPhoto.alt} />
+          <Photo name={aboutPhoto.name} alt={aboutPhoto.alt} />
         </div>
         <div class="split__content prose-block">
           {about.map((text) => <p>{text}</p>)}
@@ -99,7 +99,7 @@ const featured = [
       </div>
       <div class="split">
         <div class="frame">
-          <Image src={photo(weldingPhoto.name)} alt={weldingPhoto.alt} />
+          <Photo name={weldingPhoto.name} alt={weldingPhoto.alt} />
         </div>
         <div class="split__content">
           <dl class="rows">

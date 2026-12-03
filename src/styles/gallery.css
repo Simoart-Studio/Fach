@@ -22,6 +22,22 @@
     border-color 0.2s;
 }
 
+.chip span {
+  display: inline-block;
+  min-width: 22px;
+  margin-left: 6px;
+  padding: 1px 6px;
+  font-size: 0.75rem;
+  text-align: center;
+  color: var(--muted);
+  background: var(--alt);
+}
+
+.chip.is-active span {
+  color: var(--accent);
+  background: #fff;
+}
+
 .chip.is-active {
   color: #fff;
   background: var(--accent);
@@ -89,6 +105,29 @@
   transition: transform 0.3s ease;
 }
 
+.g__zoom {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--accent);
+  background: rgba(255, 255, 255, 0.92);
+  opacity: 0;
+  transform: scale(0.8);
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
+}
+
+.g__btn:focus-visible .g__zoom {
+  opacity: 1;
+  transform: none;
+}
+
 .g__btn:focus-visible .g__cat {
   transform: none;
 }
@@ -121,20 +160,47 @@
   padding: 56px 16px;
 }
 
-.lightbox img {
+.lightbox__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
   max-width: 100%;
   max-height: 100%;
+  margin: 0;
+}
+
+.lightbox img {
+  max-width: 100%;
+  max-height: calc(100dvh - 200px);
   object-fit: contain;
+}
+
+.lightbox figcaption {
+  max-width: 560px;
+  font-size: 0.875rem;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.lightbox figcaption strong {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-light);
 }
 
 .lightbox__close {
   position: absolute;
   top: 8px;
   right: 8px;
+  display: grid;
+  place-items: center;
   width: 44px;
   height: 44px;
-  font-size: 1.75rem;
-  line-height: 1;
+  color: #fff;
   background: none;
   border: 0;
   cursor: pointer;
@@ -238,6 +304,11 @@
   }
 
   .g:hover .g__cat {
+    transform: none;
+  }
+
+  .g:hover .g__zoom {
+    opacity: 1;
     transform: none;
   }
 

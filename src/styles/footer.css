@@ -79,15 +79,14 @@
   transition: color 0.2s;
 }
 
-.footer__brand {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin-bottom: 4px;
-  font-size: 1.25rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  color: var(--on-dark);
+.footer__contact a {
+  gap: 10px;
+}
+
+.footer__contact .icon {
+  align-self: flex-start;
+  margin-top: 11px;
+  color: var(--accent-light);
 }
 
 .footer__bar {

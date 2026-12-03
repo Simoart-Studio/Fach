@@ -1,3 +1,5 @@
+import type { IconName } from "../components/Icon.astro";
+
 export type ServiceSlug =
   | "instalacje-hydrauliczne"
   | "ogrzewanie"
@@ -12,6 +14,7 @@ export interface ServiceItem {
 
 export interface Service {
   slug: ServiceSlug;
+  icon: IconName;
   title: string;
   summary: string;
   metaTitle: string;
@@ -24,6 +27,7 @@ export interface Service {
 export const services: Service[] = [
   {
     slug: "instalacje-hydrauliczne",
+    icon: "drop",
     image: "lazienka-prysznic-01",
     title: "Instalacje hydrauliczne i sanitarne",
     summary: "Hydraulika ogólna, instalacje wodne i sanitarne oraz biały montaż armatury.",
@@ -39,6 +43,7 @@ export const services: Service[] = [
   },
   {
     slug: "ogrzewanie",
+    icon: "heat",
     image: "kotlownia-miedz-01",
     title: "Ogrzewanie i kotły",
     summary: "Instalacje centralnego ogrzewania, montaż kotłów grzewczych i solarów c.w.u.",
@@ -54,6 +59,7 @@ export const services: Service[] = [
   },
   {
     slug: "instalacje-gazowe",
+    icon: "flame",
     image: "gaz-przylacze-01",
     title: "Instalacje i przyłącza gazowe",
     summary: "Przyłącza gazowe do budynków oraz instalacje gazowe.",
@@ -67,6 +73,7 @@ export const services: Service[] = [
   },
   {
     slug: "czyszczenie-kanalizacji",
+    icon: "pipe",
     image: "kanalizacja-wykop-01",
     title: "Czyszczenie kanalizacji",
     summary: "Udrażnianie i czyszczenie instalacji kanalizacyjnych.",
@@ -80,6 +87,7 @@ export const services: Service[] = [
   },
   {
     slug: "spawalnictwo",
+    icon: "spark",
     image: "techniczne-maszynownia-01",
     title: "Spawalnictwo",
     summary: "Spawanie TIG, MIG, autogenem oraz elektryczne.",

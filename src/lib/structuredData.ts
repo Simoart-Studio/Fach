@@ -3,13 +3,15 @@ import { services } from "../content/services";
 
 type Schema = Record<string, unknown>;
 
+const businessId = (base: URL) => new URL("/#firma", base).href;
+
 export const toJsonLd = (schema: Schema) => JSON.stringify(schema).replace(/</g, "\\u003c");
 
 export function businessSchema(base: URL): Schema {
   return {
     "@context": "https://schema.org",
     "@type": ["Plumber", "LocalBusiness"],
-    "@id": new URL("/#firma", base).href,
+    "@id": businessId(base),
     name: site.name,
     legalName: site.legalName,
     description: site.description,
@@ -31,6 +33,18 @@ export function businessSchema(base: URL): Schema {
       ...site.cities.map((name) => ({ "@type": "City", name })),
       { "@type": "AdministrativeArea", name: `województwo ${site.address.region}` },
     ],
+  };
+}
+
+export function websiteSchema(base: URL): Schema {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": new URL("/#witryna", base).href,
+    name: site.name,
+    url: new URL("/", base).href,
+    inLanguage: "pl-PL",
+    publisher: { "@id": businessId(base) },
   };
 }
 

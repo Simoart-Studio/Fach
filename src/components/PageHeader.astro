@@ -1,7 +1,6 @@
 ---
-import { Image } from "astro:assets";
 import type { Photo } from "../lib/photos";
-import { photo } from "../lib/photos";
+import Photo from "./Photo.astro";
 
 interface Props {
   title: string;
@@ -34,7 +33,7 @@ const { title, lead, trail = [], image } = Astro.props;
     {
       image && (
         <div class="frame page-head__img">
-          <Image src={photo(image.name)} alt={image.alt} loading="eager" />
+          <Photo name={image.name} alt={image.alt} eager />
         </div>
       )
     }

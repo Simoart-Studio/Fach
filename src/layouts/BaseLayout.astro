@@ -5,10 +5,11 @@ import "@fontsource/ibm-plex-sans/latin-500.css";
 import "@fontsource/ibm-plex-sans/latin-ext-500.css";
 import "../styles/global.css";
 import SiteFooter from "../components/SiteFooter.astro";
+import Icon from "../components/Icon.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import { phoneHref, site } from "../content/site";
 import { isNoindex } from "../lib/env";
-import { breadcrumbSchema, businessSchema, toJsonLd } from "../lib/structuredData";
+import { breadcrumbSchema, businessSchema, toJsonLd, websiteSchema } from "../lib/structuredData";
 
 interface Props {
   title: string;
@@ -24,6 +25,7 @@ const path = Astro.url.pathname.replace(/(index)?\.html$/, "").replace(/(.)\/$/,
 const canonical = new URL(path, base);
 const schemas = [
   businessSchema(base),
+  ...(path === "/" ? [websiteSchema(base)] : []),
   ...(trail ? [breadcrumbSchema(base, trail)] : []),
 ];
 ---
@@ -43,8 +45,11 @@ const schemas = [
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="format-detection" content="telephone=no" />
     <meta name="theme-color" content="#0d1b33" />
+    <meta name="geo.region" content="PL-22" />
+    <meta name="geo.placename" content={site.address.city} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pl_PL" />
     <meta property="og:site_name" content={site.name} />
@@ -54,6 +59,7 @@ const schemas = [
     <meta property="og:image" content={new URL("/og.jpg", base)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name} – ${site.tagline}`} />
     <meta name="twitter:card" content="summary_large_image" />
     {schemas.map((s) => <script type="application/ld+json" set:html={toJsonLd(s)} />)}
   </head>
@@ -64,7 +70,10 @@ const schemas = [
       <slot />
     </main>
     <SiteFooter cta={cta} />
-    <a class="callbar" id="callbar" href={phoneHref}>Zadzwoń: {site.phoneDisplay}</a>
+    <a class="callfab" id="callfab" href={phoneHref} aria-label={`Zadzwoń: ${site.phoneDisplay}`}>
+      <Icon name="phone" size={22} />
+      <span>Zadzwoń</span>
+    </a>
     <script src="../scripts/motion.ts"></script>
   </body>
 </html>

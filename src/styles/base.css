@@ -47,9 +47,12 @@ html {
   scroll-padding-top: var(--nav-h);
 }
 
+html.menu-open {
+  overflow: hidden;
+}
+
 body {
   margin: 0;
-  padding-bottom: calc(56px + env(safe-area-inset-bottom));
   font-family: var(--font);
   font-size: 1rem;
   line-height: 1.6;
@@ -147,10 +150,15 @@ h3 {
   color: var(--muted);
 }
 
+.icon {
+  flex: none;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 10px;
   height: 52px;
   padding: 0 28px;
   font-size: 0.9375rem;
@@ -171,19 +179,21 @@ h3 {
   padding: 0 22px;
 }
 
+.btn--block {
+  width: 100%;
+}
+
 .btn--ghost {
   background: transparent;
   border-color: rgba(255, 255, 255, 0.55);
 }
 
 .btn--call {
-  gap: 12px;
   background: transparent;
   border: 2px solid var(--accent-light);
 }
 
-.btn--call svg {
-  flex: none;
+.btn--call .icon {
   color: var(--accent-light);
 }
 

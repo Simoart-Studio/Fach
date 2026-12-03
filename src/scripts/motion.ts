@@ -1,10 +1,10 @@
 const SINGLE_TARGETS = ".head, .split__content, .footer__cta, .prose, .prose-block.narrow";
-const GROUP_TARGETS = ".cards, .steps, .rows, .areas, .gallery, .footer__grid";
+const GROUP_TARGETS = ".cards, .steps, .rows, .areas, .gallery, .footer__grid, .actions-grid";
 const STAGGER_MS = 80;
 const MAX_STAGGER_STEPS = 6;
 const REVEAL_DURATION_MS = 900;
 const HIDE_NAV_AFTER_PX = 240;
-const SHOW_CALLBAR_AFTER_PX = 320;
+const SHOW_CALL_AFTER_PX = 360;
 const SCROLL_TOLERANCE_PX = 4;
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -64,7 +64,9 @@ const initReveal = () => {
 
 const initScrollState = () => {
   const nav = document.getElementById("nav");
-  const callbar = document.getElementById("callbar");
+  const callfab = document.getElementById("callfab");
+  const footer = document.querySelector(".footer");
+  let footerVisible = false;
   let lastY = window.scrollY;
   let frameRequested = false;
 
@@ -78,7 +80,7 @@ const initScrollState = () => {
       if (y <= HIDE_NAV_AFTER_PX || scrollingUp) nav.classList.remove("nav--hidden");
     }
 
-    callbar?.classList.toggle("is-shown", y > SHOW_CALLBAR_AFTER_PX);
+    callfab?.classList.toggle("is-shown", y > SHOW_CALL_AFTER_PX && !footerVisible);
     lastY = y;
     frameRequested = false;
   };
@@ -89,20 +91,16 @@ const initScrollState = () => {
     requestAnimationFrame(update);
   };
 
+  if (footer && "IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      footerVisible = entry.isIntersecting;
+      update();
+    }).observe(footer);
+  }
+
   window.addEventListener("scroll", onScroll, { passive: true });
   update();
 };
 
-const initCallbarCover = () => {
-  const callbar = document.getElementById("callbar");
-  const footer = document.querySelector(".footer");
-  if (!callbar || !footer || !("IntersectionObserver" in window)) return;
-
-  new IntersectionObserver(([entry]) => {
-    callbar.classList.toggle("is-covered", entry.isIntersecting);
-  }).observe(footer);
-};
-
 initReveal();
 initScrollState();
-initCallbarCover();

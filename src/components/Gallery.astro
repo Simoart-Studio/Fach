@@ -1,25 +1,37 @@
 ---
-import { getImage, Image } from "astro:assets";
-import { categories, photo, photos as all, type Photo } from "../lib/photos";
+import { getImage } from "astro:assets";
+import { categories, photo, photos as all, type Photo as PhotoItem } from "../lib/photos";
+import Icon from "./Icon.astro";
+import Photo from "./Photo.astro";
 
 interface Props {
-  items?: Photo[];
+  items?: PhotoItem[];
   limit?: number;
   filter?: boolean;
   columns?: 2 | 3 | 4;
 }
 const EAGER_COUNT = 4;
+const CONTAINER_PX = 1200;
 const { items = all, limit, filter = false, columns = 4 } = Astro.props;
 const shown = items.slice(0, limit);
-const cats = categories.filter((c) => shown.some((p) => p.category === c));
+const cats = categories
+  .map((name) => ({ name, count: shown.filter((p) => p.category === name).length }))
+  .filter((c) => c.count > 0);
+const sizes = `(min-width: ${CONTAINER_PX}px) ${Math.round(CONTAINER_PX / columns)}px, (min-width: 600px) ${Math.round(100 / columns)}vw, 50vw`;
 const fullImages = await Promise.all(shown.map((p) => getImage({ src: photo(p.name), format: "webp" })));
 ---
 
 {
   filter && (
     <div class="chips" role="group" aria-label="Filtr realizacji">
-      <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">Wszystkie</button>
-      {cats.map((c) => <button class="chip" type="button" data-filter={c} aria-pressed="false">{c}</button>)}
+      <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">
+        Wszystkie <span>{shown.length}</span>
+      </button>
+      {cats.map((c) => (
+        <button class="chip" type="button" data-filter={c.name} aria-pressed="false">
+          {c.name} <span>{c.count}</span>
+        </button>
+      ))}
     </div>
   )
 }
@@ -28,9 +40,17 @@ const fullImages = await Promise.all(shown.map((p) => getImage({ src: photo(p.na
   {
     shown.map((p, i) => (
       <figure class="g" data-cat={p.category}>
-        <button class="g__btn" type="button" data-full={fullImages[i].src} data-alt={p.alt} aria-label={`Powiększ: ${p.alt}`}>
-          <Image src={photo(p.name)} alt={p.alt} loading={i < EAGER_COUNT ? "eager" : "lazy"} />
+        <button
+          class="g__btn"
+          type="button"
+          data-full={fullImages[i].src}
+          data-alt={p.alt}
+          data-cat={p.category}
+          aria-label={`Powiększ: ${p.alt}`}
+        >
+          <Photo name={p.name} alt={p.alt} sizes={sizes} eager={filter && i < EAGER_COUNT} />
           <span class="g__cat">{p.category}</span>
+          <span class="g__zoom" aria-hidden="true"><Icon name="plus" size={18} /></span>
         </button>
       </figure>
     ))
@@ -39,10 +59,13 @@ const fullImages = await Promise.all(shown.map((p) => getImage({ src: photo(p.na
 
 <dialog class="lightbox" id="lightbox" aria-label="Podgląd zdjęcia">
   <div class="lightbox__inner">
-    <img alt="" id="lightbox-img" />
+    <figure class="lightbox__figure">
+      <img alt="" id="lightbox-img" />
+      <figcaption id="lightbox-cap"></figcaption>
+    </figure>
     <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Poprzednie zdjęcie">‹</button>
     <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Następne zdjęcie">›</button>
-    <button class="lightbox__close" type="button" aria-label="Zamknij">×</button>
+    <button class="lightbox__close" type="button" aria-label="Zamknij"><Icon name="close" size={26} /></button>
     <span class="lightbox__count" id="lightbox-count"></span>
   </div>
 </dialog>
@@ -50,6 +73,7 @@ const fullImages = await Promise.all(shown.map((p) => getImage({ src: photo(p.na
 <script>
   const dialog = document.getElementById("lightbox") as HTMLDialogElement | null;
   const img = document.getElementById("lightbox-img") as HTMLImageElement | null;
+  const cap = document.getElementById("lightbox-cap");
   const count = document.getElementById("lightbox-count");
   const figures = Array.from(document.querySelectorAll<HTMLElement>("[data-gallery] .g"));
   const visible = () =>
@@ -60,8 +84,14 @@ const fullImages = await Promise.all(shown.map((p) => getImage({ src: photo(p.na
   const show = (i: number) => {
     if (!img || list.length === 0) return;
     index = (i + list.length) % list.length;
-    img.src = list[index].dataset.full!;
-    img.alt = list[index].dataset.alt ?? "";
+    const item = list[index];
+    img.src = item.dataset.full!;
+    img.alt = item.dataset.alt ?? "";
+    if (cap) {
+      const category = document.createElement("strong");
+      category.textContent = item.dataset.cat ?? "";
+      cap.replaceChildren(category, item.dataset.alt ?? "");
+    }
     if (count) count.textContent = `${index + 1} / ${list.length}`;
   };
   figures.forEach((fig) =>
@@ -75,7 +105,7 @@ const fullImages = await Promise.all(shown.map((p) => getImage({ src: photo(p.na
     const t = e.target as HTMLElement;
     if (t.closest(".lightbox__nav--prev")) show(index - 1);
     else if (t.closest(".lightbox__nav--next")) show(index + 1);
-    else if (t.tagName !== "IMG") dialog.close();
+    else if (!t.closest(".lightbox__figure")) dialog.close();
   });
   dialog?.addEventListener("keydown", (e) => {
     if (e.key === "ArrowLeft") show(index - 1);
@@ -95,6 +125,7 @@ const fullImages = await Promise.all(shown.map((p) => getImage({ src: photo(p.na
         c.classList.toggle("is-active", c === chip);
         c.setAttribute("aria-pressed", String(c === chip));
       });
+      chip.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
       const f = chip.dataset.filter;
       figures.forEach((fig) => {
         const match = f === "all" || fig.dataset.cat === f;
