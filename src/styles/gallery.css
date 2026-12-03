@@ -9,6 +9,7 @@
 
 .chip {
   flex: none;
+  min-height: 44px;
   padding: 10px 18px;
   font-size: 0.875rem;
   white-space: nowrap;
@@ -189,6 +190,14 @@
     gap: var(--gap);
   }
 
+  .gallery--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .gallery--4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
   .chips {
     margin-bottom: 32px;
   }
@@ -207,14 +216,6 @@
     flex-wrap: wrap;
     margin-right: 0;
     overflow: visible;
-  }
-
-  .gallery--3 {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .gallery--4 {
-    grid-template-columns: repeat(4, 1fr);
   }
 
   .gallery--2 .g,

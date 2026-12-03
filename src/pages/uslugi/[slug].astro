@@ -1,7 +1,6 @@
 ---
 import Gallery from "../../components/Gallery.astro";
 import PageHeader from "../../components/PageHeader.astro";
-import ServiceCard from "../../components/ServiceCard.astro";
 import { services } from "../../content/services";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { byName, photos } from "../../lib/photos";
@@ -11,7 +10,9 @@ export function getStaticPaths() {
 }
 const { service } = Astro.props;
 const others = services.filter((s) => s.slug !== service.slug);
-const items = photos.filter((p) => p.service === service.slug);
+const ROW = 4;
+const related = photos.filter((p) => p.service === service.slug);
+const items = related.length > ROW ? related.slice(0, related.length - (related.length % ROW)) : related;
 ---
 
 <BaseLayout
@@ -39,7 +40,8 @@ const items = photos.filter((p) => p.service === service.slug);
       <section class="section section--alt">
         <div class="container">
           <div class="head"><h2>Realizacje</h2></div>
-          <Gallery items={items} columns={items.length >= 4 ? 4 : items.length === 3 ? 3 : 2} />
+          <Gallery items={items} columns={items.length >= ROW ? 4 : items.length === 3 ? 3 : 2} />
+          {related.length > items.length && <p class="more"><a class="link" href="/realizacje">Wszystkie realizacje</a></p>}
         </div>
       </section>
     )
@@ -47,9 +49,9 @@ const items = photos.filter((p) => p.service === service.slug);
   <section class="section">
     <div class="container">
       <div class="head"><h2>Pozostałe usługi</h2></div>
-      <div class="grid grid--3">
-        {others.map((s) => <ServiceCard service={s} />)}
-      </div>
+      <ul class="areas">
+        {others.map((s) => <li><a href={`/uslugi/${s.slug}`}>{s.title}</a></li>)}
+      </ul>
     </div>
   </section>
 </BaseLayout>

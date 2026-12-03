@@ -3,9 +3,8 @@ export const site = {
   legalName: "FACH Usługi Hydrauliczne i Przyłącza Gazowe Adam Stando",
   owner: "Adam Stando",
   founded: "4 lipca 2019",
-  tagline: "Usługi hydrauliczne i przyłącza gazowe",
   description:
-    "Instalacje hydrauliczne, przyłącza gazowe oraz spawanie TIG, MIG, autogenem i elektrycznie. Działam z Kościerzyny, obsługuję całe Trójmiasto.",
+    "Instalacje hydrauliczne i sanitarne, centralne ogrzewanie, montaż kotłów, instalacje gazowe, czyszczenie kanalizacji i spawanie. Kościerzyna, Trójmiasto, województwo pomorskie.",
   phone: "+48 502 762 856",
   phoneDisplay: "502 762 856",
   address: {
@@ -15,7 +14,8 @@ export const site = {
     region: "pomorskie",
   },
   geo: { lat: 54.1206, lon: 17.9777 },
-  areas: ["Gdańsk", "Gdynia", "Sopot"],
+  cities: ["Kościerzyna", "Gdańsk", "Gdynia", "Sopot"],
+  areaLabel: "Kościerzyna, Trójmiasto i całe województwo pomorskie",
 } as const;
 
 export const phoneHref = `tel:${site.phone.replace(/\s/g, "")}`;

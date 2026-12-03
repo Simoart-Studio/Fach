@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import { getImage, Image } from "astro:assets";
 import { categories, photo, photos as all, type Photo } from "../lib/photos";
 
 interface Props {
@@ -8,16 +8,18 @@ interface Props {
   filter?: boolean;
   columns?: 2 | 3 | 4;
 }
+const EAGER_COUNT = 4;
 const { items = all, limit, filter = false, columns = 4 } = Astro.props;
 const shown = items.slice(0, limit);
 const cats = categories.filter((c) => shown.some((p) => p.category === c));
+const fullImages = await Promise.all(shown.map((p) => getImage({ src: photo(p.name), format: "webp" })));
 ---
 
 {
   filter && (
     <div class="chips" role="group" aria-label="Filtr realizacji">
-      <button class="chip is-active" type="button" data-filter="all">Wszystkie</button>
-      {cats.map((c) => <button class="chip" type="button" data-filter={c}>{c}</button>)}
+      <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">Wszystkie</button>
+      {cats.map((c) => <button class="chip" type="button" data-filter={c} aria-pressed="false">{c}</button>)}
     </div>
   )
 }
@@ -26,8 +28,8 @@ const cats = categories.filter((c) => shown.some((p) => p.category === c));
   {
     shown.map((p, i) => (
       <figure class="g" data-cat={p.category}>
-        <button class="g__btn" type="button" data-full={photo(p.name).src} data-alt={p.alt} aria-label={`Powiększ: ${p.alt}`}>
-          <Image src={photo(p.name)} alt={p.alt} loading={i < 4 ? "eager" : "lazy"} />
+        <button class="g__btn" type="button" data-full={fullImages[i].src} data-alt={p.alt} aria-label={`Powiększ: ${p.alt}`}>
+          <Image src={photo(p.name)} alt={p.alt} loading={i < EAGER_COUNT ? "eager" : "lazy"} />
           <span class="g__cat">{p.category}</span>
         </button>
       </figure>
@@ -89,7 +91,10 @@ const cats = categories.filter((c) => shown.some((p) => p.category === c));
   const chips = document.querySelectorAll<HTMLButtonElement>(".chip");
   chips.forEach((chip) =>
     chip.addEventListener("click", () => {
-      chips.forEach((c) => c.classList.toggle("is-active", c === chip));
+      chips.forEach((c) => {
+        c.classList.toggle("is-active", c === chip);
+        c.setAttribute("aria-pressed", String(c === chip));
+      });
       const f = chip.dataset.filter;
       figures.forEach((fig) => {
         const match = f === "all" || fig.dataset.cat === f;

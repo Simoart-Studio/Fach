@@ -17,8 +17,8 @@ const current = (href: string) => (path === href || path.startsWith(`${href}/`) 
     </nav>
     <a class="brand" href="/" aria-label={`${site.name} – strona główna`}>{site.name}</a>
     <div class="nav__side nav__side--right">
-      <a class="nav__phone" href={phoneHref}>{site.phoneDisplay}</a>
-      <a class="btn btn--sm" href={navContact.href}>{navContact.label}</a>
+      <a href={navContact.href} aria-current={current(navContact.href)}>{navContact.label}</a>
+      <a class="btn btn--sm nav__phone" href={phoneHref}>{site.phoneDisplay}</a>
     </div>
     <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer">
       <span></span><span></span>
@@ -27,7 +27,7 @@ const current = (href: string) => (path === href || path.startsWith(`${href}/`) 
   <div class="drawer" id="drawer">
     {navLeft.map((l) => <a href={l.href}>{l.label}</a>)}
     <a href={navContact.href}>{navContact.label}</a>
-    <a href={phoneHref}>{site.phoneDisplay}</a>
+    <a class="btn drawer__phone" href={phoneHref}>{site.phoneDisplay}</a>
   </div>
 </header>
 
@@ -39,9 +39,16 @@ const current = (href: string) => (path === href || path.startsWith(`${href}/`) 
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
   }
-  burger.addEventListener("click", () => {
-    const open = !nav.classList.contains("is-open");
+  const setMenu = (open: boolean) => {
     nav.classList.toggle("is-open", open);
     burger.setAttribute("aria-expanded", String(open));
+  };
+
+  burger.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !nav.classList.contains("is-open")) return;
+    setMenu(false);
+    burger.focus();
   });
 </script>

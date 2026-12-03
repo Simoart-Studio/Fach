@@ -1,6 +1,7 @@
 import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
 import { loadEnv } from "vite";
+import { pruneUnusedImages } from "./src/integrations/pruneUnusedImages";
 
 const env = { ...loadEnv(process.env.NODE_ENV ?? "production", process.cwd(), ""), ...process.env };
 
@@ -11,5 +12,6 @@ export default defineConfig({
   scopedStyleStrategy: "class",
   trailingSlash: "never",
   build: { format: "file" },
-  integrations: [sitemap()],
+  vite: { build: { assetsInlineLimit: 0 } },
+  integrations: [sitemap(), pruneUnusedImages()],
 });

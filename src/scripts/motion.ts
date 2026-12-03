@@ -1,5 +1,5 @@
-const SINGLE_TARGETS = ".head, .split__content, .footer__cta, .prose";
-const GROUP_TARGETS = ".grid, .rows, .areas, .gallery, .footer__grid";
+const SINGLE_TARGETS = ".head, .split__content, .footer__cta, .prose, .prose-block.narrow";
+const GROUP_TARGETS = ".cards, .steps, .rows, .areas, .gallery, .footer__grid";
 const STAGGER_MS = 80;
 const MAX_STAGGER_STEPS = 6;
 const REVEAL_DURATION_MS = 900;

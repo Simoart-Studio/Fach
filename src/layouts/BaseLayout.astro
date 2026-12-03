@@ -22,14 +22,17 @@ const { title, description, trail, overlay = false, cta = false } = Astro.props;
 const base = Astro.site ?? new URL(Astro.url.origin);
 const path = Astro.url.pathname.replace(/(index)?\.html$/, "").replace(/(.)\/$/, "$1") || "/";
 const canonical = new URL(path, base);
-const schemas = [businessSchema(base), ...(trail ? [breadcrumbSchema(base, trail)] : [])];
+const schemas = [
+  businessSchema(base),
+  ...(trail ? [breadcrumbSchema(base, trail)] : []),
+];
 ---
 
 <!doctype html>
 <html lang="pl">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <script is:inline>document.documentElement.classList.add("js");</script>
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -39,6 +42,8 @@ const schemas = [businessSchema(base), ...(trail ? [breadcrumbSchema(base, trail
     />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="format-detection" content="telephone=no" />
     <meta name="theme-color" content="#0d1b33" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pl_PL" />
@@ -46,6 +51,10 @@ const schemas = [businessSchema(base), ...(trail ? [breadcrumbSchema(base, trail
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL("/og.jpg", base)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     {schemas.map((s) => <script type="application/ld+json" set:html={toJsonLd(s)} />)}
   </head>
   <body>

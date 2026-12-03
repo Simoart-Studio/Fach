@@ -1,27 +1,44 @@
 ---
 import { Image } from "astro:assets";
 import PageHeader from "../components/PageHeader.astro";
+import { about, advantages } from "../content/home";
 import { services } from "../content/services";
 import { site } from "../content/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { byName, photo } from "../lib/photos";
 
-const about = byName("kotlownia-miedz-01");
+const aboutPhoto = byName("kotlownia-miedz-02");
 ---
 
 <BaseLayout
   cta
   title="O firmie – FACH Adam Stando, Kościerzyna"
-  description="FACH Usługi Hydrauliczne i Przyłącza Gazowe Adam Stando. Firma z Kościerzyny działająca od 2019 roku, obsługująca całe Trójmiasto."
+  description="Adam Stando, FACH – jednoosobowa firma instalacyjna z Kościerzyny, działająca od 2019 roku w województwie pomorskim."
   trail={[{ name: "O firmie", path: "/o-firmie" }]}
 >
-  <PageHeader title="O firmie" lead={`Działam od ${site.founded} roku. Siedziba firmy mieści się w Kościerzynie, zlecenia realizuję na terenie całego Trójmiasta.`} trail={[{ name: "O firmie" }]} />
+  <PageHeader title="O firmie" lead={`Działam od ${site.founded} roku. Siedziba firmy mieści się w Kościerzynie.`} trail={[{ name: "O firmie" }]} />
+  <section class="section">
+    <div class="container">
+      <div class="head"><h2>Czym się zajmuję</h2></div>
+      <div class="prose-block narrow">
+        {about.map((text) => <p>{text}</p>)}
+      </div>
+    </div>
+  </section>
+  <section class="section section--alt">
+    <div class="container">
+      <div class="head"><h2>Jak pracuję</h2></div>
+      <dl class="rows narrow">
+        {advantages.map((a) => <div><dt>{a.title}</dt><dd>{a.text}</dd></div>)}
+      </dl>
+    </div>
+  </section>
   <section class="section">
     <div class="container">
       <div class="head"><h2>Dane firmy</h2></div>
       <div class="split">
         <div class="frame">
-          <Image src={photo(about.name)} alt={about.alt} />
+          <Image src={photo(aboutPhoto.name)} alt={aboutPhoto.alt} />
         </div>
         <dl class="rows">
         <div><dt>Nazwa</dt><dd>{site.legalName}</dd></div>
@@ -29,7 +46,7 @@ const about = byName("kotlownia-miedz-01");
         <div><dt>Siedziba</dt><dd>{site.address.street}, {site.address.postalCode} {site.address.city}</dd></div>
         <div><dt>Działalność od</dt><dd>{site.founded} r.</dd></div>
         <div><dt>Zakres</dt><dd>{services.map((s) => s.title).join(", ")}</dd></div>
-        <div><dt>Obszar działania</dt><dd>Całe Trójmiasto: {site.areas.join(", ")}</dd></div>
+        <div><dt>Obszar działania</dt><dd>{site.areaLabel}</dd></div>
         </dl>
       </div>
     </div>

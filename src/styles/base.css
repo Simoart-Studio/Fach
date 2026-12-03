@@ -12,6 +12,7 @@
   --button-hover: var(--accent-hover);
   --on-dark: #eef3fb;
   --on-dark-muted: #b9c6dc;
+  --focus: var(--accent);
   --band: rgba(30, 63, 122, 0.08);
   --nav-h: 68px;
   --gap: 16px;
@@ -48,7 +49,7 @@ html {
 
 body {
   margin: 0;
-  padding-bottom: 56px;
+  padding-bottom: calc(56px + env(safe-area-inset-bottom));
   font-family: var(--font);
   font-size: 1rem;
   line-height: 1.6;
@@ -96,7 +97,7 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -122,7 +123,8 @@ button {
 }
 
 h1 {
-  font-size: clamp(2rem, 8vw, 4rem);
+  font-size: clamp(2rem, 8vw, 3.5rem);
+  text-wrap: balance;
   line-height: 1.1;
   font-weight: 400;
   letter-spacing: -0.015em;
@@ -165,13 +167,24 @@ h3 {
 }
 
 .btn--sm {
-  height: 42px;
+  height: 44px;
   padding: 0 22px;
 }
 
 .btn--ghost {
   background: transparent;
   border-color: rgba(255, 255, 255, 0.55);
+}
+
+.btn--call {
+  gap: 12px;
+  background: transparent;
+  border: 2px solid var(--accent-light);
+}
+
+.btn--call svg {
+  flex: none;
+  color: var(--accent-light);
 }
 
 .btn--outline {
@@ -187,7 +200,8 @@ h3 {
 }
 
 .link {
-  padding-bottom: 2px;
+  display: inline-block;
+  padding: 10px 0;
   font-weight: 500;
   border-bottom: 1px solid var(--accent);
   transition: color 0.2s;
@@ -208,6 +222,11 @@ h3 {
     color: var(--ink);
     background: #fff;
     border-color: #fff;
+  }
+
+  .btn--call:hover {
+    background: rgba(143, 176, 230, 0.16);
+    border-color: var(--accent-light);
   }
 
   .btn--outline:hover {

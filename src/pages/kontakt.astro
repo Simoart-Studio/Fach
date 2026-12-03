@@ -6,7 +6,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 <BaseLayout
   title="Kontakt – FACH Adam Stando | hydraulik Trójmiasto"
-  description="Telefon 502 762 856. FACH Adam Stando, ul. Juliusza Słowackiego 31, Kościerzyna. Obsługa całego Trójmiasta."
+  description="Telefon 502 762 856. FACH Adam Stando, ul. Juliusza Słowackiego 31, Kościerzyna. Kościerzyna, Trójmiasto, województwo pomorskie."
   trail={[{ name: "Kontakt", path: "/kontakt" }]}
 >
   <PageHeader title="Kontakt" lead="Zadzwoń, aby omówić zakres prac i umówić termin." trail={[{ name: "Kontakt" }]} />
@@ -25,7 +25,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             <a href={mapsHref} target="_blank" rel="noopener">{site.address.street}<br />{site.address.postalCode} {site.address.city}</a>
           </dd>
         </div>
-        <div><dt>Obszar działania</dt><dd>Całe Trójmiasto: {site.areas.join(", ")}</dd></div>
+        <div><dt>Obszar działania</dt><dd>{site.areaLabel}</dd></div>
       </dl>
     </div>
   </section>

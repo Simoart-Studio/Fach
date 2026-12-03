@@ -3,7 +3,7 @@ import { services } from "../content/services";
 
 type Schema = Record<string, unknown>;
 
-export const toJsonLd = (schema: Schema) => JSON.stringify(schema).replace(/</g, "\u003c");
+export const toJsonLd = (schema: Schema) => JSON.stringify(schema).replace(/</g, "\\u003c");
 
 export function businessSchema(base: URL): Schema {
   return {
@@ -15,6 +15,7 @@ export function businessSchema(base: URL): Schema {
     description: site.description,
     url: new URL("/", base).href,
     telephone: site.phone,
+    image: new URL("/og.jpg", base).href,
     foundingDate: "2019-07-04",
     knowsAbout: services.map((s) => s.title),
     address: {
@@ -26,7 +27,10 @@ export function businessSchema(base: URL): Schema {
       addressCountry: "PL",
     },
     geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lon },
-    areaServed: site.areas.map((name) => ({ "@type": "City", name })),
+    areaServed: [
+      ...site.cities.map((name) => ({ "@type": "City", name })),
+      { "@type": "AdministrativeArea", name: `województwo ${site.address.region}` },
+    ],
   };
 }
 
