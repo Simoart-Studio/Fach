@@ -24,21 +24,29 @@
 }
 
 .card__more::after {
-  content: " →";
+  content: "→";
   display: inline-block;
+  margin-left: 6px;
   transition: transform 0.25s;
 }
 
 .card--photo {
+  display: grid;
+  grid-template-columns: 104px 1fr;
   gap: 0;
   padding: 0;
   overflow: hidden;
 }
 
 .card__img {
-  aspect-ratio: 4 / 3;
+  position: relative;
   overflow: hidden;
   background: var(--alt);
+}
+
+.card--photo .card__img img {
+  position: absolute;
+  inset: 0;
 }
 
 .card__img img {
@@ -52,18 +60,39 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 10px;
-  padding: 24px 24px 28px;
+  gap: 4px;
+  min-width: 0;
+  padding: 14px 16px;
+}
+
+.card__body h3 {
+  font-size: 1rem;
+}
+
+.card__body p {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.card__body .card__more {
+  padding-top: 4px;
+  font-size: 0.875rem;
+  color: var(--hot);
 }
 
 .frame {
+  --offset: 10px;
   position: relative;
   isolation: isolate;
-  margin: 0 10px 10px 0;
+  margin: 0 var(--offset) var(--offset) 0;
 }
 
 .split > .frame {
-  width: 100%;
+  width: calc(100% - var(--offset));
   max-width: 460px;
   justify-self: center;
 }
@@ -74,11 +103,10 @@
   inset: 0;
   z-index: -1;
   border: 1px solid var(--accent);
-  transform: translate(10px, 10px);
+  transform: translate(var(--offset), var(--offset));
   transition: transform 0.4s ease;
 }
 
-.page-head .frame::before,
 .section--dark .frame::before {
   border-color: var(--accent-light);
 }
@@ -94,16 +122,40 @@
     padding: 32px;
   }
 
+  .card--photo {
+    display: flex;
+    padding: 0;
+  }
+
+  .card__img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .card--photo .card__img img {
+    position: static;
+  }
+
   .card__body {
+    gap: 10px;
     padding: 28px 32px 32px;
   }
 
-  .frame {
-    margin: 0 14px 14px 0;
+  .card__body h3 {
+    font-size: 1.125rem;
   }
 
-  .frame::before {
-    transform: translate(14px, 14px);
+  .card__body p {
+    display: block;
+    font-size: 0.9375rem;
+  }
+
+  .card__body .card__more {
+    padding-top: 12px;
+    font-size: 0.9375rem;
+  }
+
+  .frame {
+    --offset: 14px;
   }
 }
 

@@ -1,5 +1,6 @@
 ---
 import Photo from "../components/Photo.astro";
+import SectionHead from "../components/SectionHead.astro";
 import PageHeader from "../components/PageHeader.astro";
 import { about, advantages } from "../content/home";
 import { services } from "../content/services";
@@ -12,14 +13,14 @@ const aboutPhoto = byName("kotlownia-miedz-02");
 
 <BaseLayout
   cta
-  title="O firmie – FACH Adam Stando, Kościerzyna"
+  title="O firmie – FACH Adam Stando, hydraulik z Kościerzyny"
   description="Adam Stando, FACH – jednoosobowa firma instalacyjna z Kościerzyny, działająca od 2019 roku w województwie pomorskim."
   trail={[{ name: "O firmie", path: "/o-firmie" }]}
 >
   <PageHeader title="O firmie" lead={`Działam od ${site.founded} roku. Siedziba firmy mieści się w Kościerzynie.`} trail={[{ name: "O firmie" }]} />
   <section class="section">
     <div class="container">
-      <div class="head"><h2>Czym się zajmuję</h2></div>
+      <SectionHead title="Czym się zajmuję" />
       <div class="prose-block narrow">
         {about.map((text) => <p>{text}</p>)}
       </div>
@@ -27,7 +28,7 @@ const aboutPhoto = byName("kotlownia-miedz-02");
   </section>
   <section class="section section--alt">
     <div class="container">
-      <div class="head"><h2>Jak pracuję</h2></div>
+      <SectionHead title="Jak pracuję" />
       <dl class="rows narrow">
         {advantages.map((a) => <div><dt>{a.title}</dt><dd>{a.text}</dd></div>)}
       </dl>
@@ -35,7 +36,7 @@ const aboutPhoto = byName("kotlownia-miedz-02");
   </section>
   <section class="section">
     <div class="container">
-      <div class="head"><h2>Dane firmy</h2></div>
+      <SectionHead title="Dane firmy" />
       <div class="split">
         <div class="frame">
           <Photo name={aboutPhoto.name} alt={aboutPhoto.alt} />

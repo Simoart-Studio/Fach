@@ -1,17 +1,13 @@
 ---
-import type { Photo } from "../lib/photos";
-import Photo from "./Photo.astro";
-
 interface Props {
   title: string;
   lead?: string;
   trail?: { name: string; href?: string }[];
-  image?: Photo;
 }
-const { title, lead, trail = [], image } = Astro.props;
+const { title, lead, trail = [] } = Astro.props;
 ---
 
-<section class:list={["page-head", { "page-head--photo": image }]}>
+<section class="page-head">
   <div class="container">
     <div class="page-head__text">
       {
@@ -30,12 +26,5 @@ const { title, lead, trail = [], image } = Astro.props;
       <h1>{title}</h1>
       {lead && <p>{lead}</p>}
     </div>
-    {
-      image && (
-        <div class="frame page-head__img">
-          <Photo name={image.name} alt={image.alt} eager />
-        </div>
-      )
-    }
   </div>
 </section>

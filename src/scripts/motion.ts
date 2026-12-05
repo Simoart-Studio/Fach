@@ -1,8 +1,8 @@
-const SINGLE_TARGETS = ".head, .split__content, .footer__cta, .prose, .prose-block.narrow";
-const GROUP_TARGETS = ".cards, .steps, .rows, .areas, .gallery, .footer__grid, .actions-grid";
+const SINGLE_TARGETS = ".head, .split__content, .frame, .footer__cta, .prose, .prose-block.narrow, .carousel";
+const GROUP_TARGETS = ".cards, .steps, .rows, .areas, .area, .area__cities, .footer__grid, .actions-grid";
 const STAGGER_MS = 80;
 const MAX_STAGGER_STEPS = 6;
-const REVEAL_DURATION_MS = 900;
+const REVEAL_DURATION_MS = 1800;
 const HIDE_NAV_AFTER_PX = 240;
 const SHOW_CALL_AFTER_PX = 360;
 const SCROLL_TOLERANCE_PX = 4;
@@ -22,10 +22,12 @@ const collectRevealTargets = (): HTMLElement[] => {
   });
 
   document.querySelectorAll<HTMLElement>(GROUP_TARGETS).forEach((group) => {
-    Array.from(group.children).forEach((child, index) => {
-      setStep(child as HTMLElement, Math.min(index, MAX_STAGGER_STEPS));
-      targets.push(child as HTMLElement);
-    });
+    Array.from(group.children)
+      .filter((child): child is HTMLElement => child instanceof HTMLElement && !(child instanceof HTMLScriptElement))
+      .forEach((child, index) => {
+        setStep(child, Math.min(index, MAX_STAGGER_STEPS));
+        targets.push(child);
+      });
   });
 
   return targets;
@@ -64,7 +66,7 @@ const initReveal = () => {
 
 const initScrollState = () => {
   const nav = document.getElementById("nav");
-  const callfab = document.getElementById("callfab");
+  const callbar = document.getElementById("callbar");
   const footer = document.querySelector(".footer");
   let footerVisible = false;
   let lastY = window.scrollY;
@@ -80,7 +82,7 @@ const initScrollState = () => {
       if (y <= HIDE_NAV_AFTER_PX || scrollingUp) nav.classList.remove("nav--hidden");
     }
 
-    callfab?.classList.toggle("is-shown", y > SHOW_CALL_AFTER_PX && !footerVisible);
+    callbar?.classList.toggle("is-shown", y > SHOW_CALL_AFTER_PX && !footerVisible);
     lastY = y;
     frameRequested = false;
   };

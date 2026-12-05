@@ -1,14 +1,18 @@
 ---
 import Gallery from "../../components/Gallery.astro";
+import Photo from "../../components/Photo.astro";
+import SectionHead from "../../components/SectionHead.astro";
 import PageHeader from "../../components/PageHeader.astro";
 import { services } from "../../content/services";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { serviceSchema } from "../../lib/structuredData";
 import { byName, photos } from "../../lib/photos";
 
 export function getStaticPaths() {
   return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
 }
 const { service } = Astro.props;
+const cover = byName(service.image);
 const others = services.filter((s) => s.slug !== service.slug);
 const ROW = 4;
 const related = photos.filter((p) => p.service === service.slug);
@@ -19,27 +23,32 @@ const items = related.length > ROW ? related.slice(0, related.length - (related.
   cta
   title={service.metaTitle}
   description={service.metaDescription}
+  schema={(base) => serviceSchema(base, service)}
   trail={[{ name: "Usługi", path: "/uslugi" }, { name: service.title, path: `/uslugi/${service.slug}` }]}
 >
   <PageHeader
     title={service.title}
     lead={service.intro}
     trail={[{ name: "Usługi", href: "/uslugi" }, { name: service.title }]}
-    image={byName(service.image)}
   />
   <section class="section">
     <div class="container">
-      <div class="head"><h2>Zakres</h2></div>
-      <dl class="rows narrow">
-        {service.items.map((item) => <div><dt>{item.title}</dt><dd>{item.text}</dd></div>)}
-      </dl>
+      <SectionHead title="Zakres prac" lead={service.summary} />
+      <div class="split">
+        <div class="frame">
+          <Photo name={cover.name} alt={cover.alt} eager />
+        </div>
+        <dl class="rows">
+          {service.items.map((item) => <div><dt>{item.title}</dt><dd>{item.text}</dd></div>)}
+        </dl>
+      </div>
     </div>
   </section>
   {
     items.length > 0 && (
       <section class="section section--alt">
         <div class="container">
-          <div class="head"><h2>Realizacje</h2></div>
+          <SectionHead title="Realizacje" />
           <Gallery items={items} columns={items.length >= ROW ? 4 : items.length === 3 ? 3 : 2} />
           {related.length > items.length && <p class="more"><a class="link" href="/realizacje">Wszystkie realizacje</a></p>}
         </div>
@@ -48,7 +57,7 @@ const items = related.length > ROW ? related.slice(0, related.length - (related.
   }
   <section class="section">
     <div class="container">
-      <div class="head"><h2>Pozostałe usługi</h2></div>
+      <SectionHead title="Pozostałe usługi" />
       <ul class="areas">
         {others.map((s) => <li><a href={`/uslugi/${s.slug}`}>{s.title}</a></li>)}
       </ul>

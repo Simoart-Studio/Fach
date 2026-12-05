@@ -11,15 +11,18 @@ import { phoneHref, site } from "../content/site";
 import { isNoindex } from "../lib/env";
 import { breadcrumbSchema, businessSchema, toJsonLd, websiteSchema } from "../lib/structuredData";
 
+type Schema = Record<string, unknown>;
+
 interface Props {
   title: string;
   description: string;
   trail?: { name: string; path: string }[];
   overlay?: boolean;
   cta?: boolean;
+  schema?: (base: URL) => Schema;
 }
 
-const { title, description, trail, overlay = false, cta = false } = Astro.props;
+const { title, description, trail, overlay = false, cta = false, schema } = Astro.props;
 const base = Astro.site ?? new URL(Astro.url.origin);
 const path = Astro.url.pathname.replace(/(index)?\.html$/, "").replace(/(.)\/$/, "$1") || "/";
 const canonical = new URL(path, base);
@@ -27,6 +30,7 @@ const schemas = [
   businessSchema(base),
   ...(path === "/" ? [websiteSchema(base)] : []),
   ...(trail ? [breadcrumbSchema(base, trail)] : []),
+  ...(schema ? [schema(base)] : []),
 ];
 ---
 
@@ -47,7 +51,7 @@ const schemas = [
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="format-detection" content="telephone=no" />
-    <meta name="theme-color" content="#0d1b33" />
+    <meta name="theme-color" content="#13294a" />
     <meta name="geo.region" content="PL-22" />
     <meta name="geo.placename" content={site.address.city} />
     <meta property="og:type" content="website" />
@@ -70,10 +74,12 @@ const schemas = [
       <slot />
     </main>
     <SiteFooter cta={cta} />
-    <a class="callfab" id="callfab" href={phoneHref} aria-label={`Zadzwoń: ${site.phoneDisplay}`}>
-      <Icon name="phone" size={22} />
-      <span>Zadzwoń</span>
-    </a>
+    <div class="callbar" id="callbar">
+      <a class="callbar__btn" href={phoneHref}>
+        <Icon name="phone" size={20} />
+        <span>Zadzwoń: <span class="callbar__num">{site.phoneDisplay}</span></span>
+      </a>
+    </div>
     <script src="../scripts/motion.ts"></script>
   </body>
 </html>

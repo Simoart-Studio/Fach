@@ -14,8 +14,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <div class="container prose">
       <h2>Administrator danych</h2>
       <p>
-        Administratorem danych osobowych jest {site.legalName}, {site.address.street}, {site.address.postalCode}
-        {site.address.city}, tel. <a href={phoneHref}>{site.phoneDisplay}</a>.
+        Administratorem danych osobowych jest {site.legalName}, {site.address.street},
+        {`${site.address.postalCode} ${site.address.city}`}, tel. <a href={phoneHref}>{site.phoneDisplay}</a>.
       </p>
       <h2>Korzystanie ze strony</h2>
       <p>

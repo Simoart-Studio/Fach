@@ -24,7 +24,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, rgba(13, 27, 51, 0.9), rgba(13, 27, 51, 0.72) 55%, rgba(13, 27, 51, 0.88));
+  background: linear-gradient(180deg, rgba(19, 41, 74, 0.9), rgba(19, 41, 74, 0.72) 55%, rgba(19, 41, 74, 0.88));
 }
 
 .footer__cta {
@@ -37,14 +37,21 @@
 }
 
 .footer__cta h2 {
-  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  font-size: clamp(1.25rem, 4.5vw, 1.875rem);
   color: var(--on-dark);
+}
+
+.footer__phone {
+  gap: 12px;
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
 }
 
 .footer__frame {
   padding: 28px 24px 20px;
-  background: rgba(13, 27, 51, 0.55);
-  border: 1px solid rgba(143, 176, 230, 0.28);
+  background: rgba(19, 41, 74, 0.55);
+  border: 1px solid rgba(140, 182, 234, 0.28);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
 }
@@ -96,7 +103,7 @@
   gap: 8px var(--gap);
   padding-top: 20px;
   font-size: 0.875rem;
-  border-top: 1px solid rgba(143, 176, 230, 0.22);
+  border-top: 1px solid rgba(140, 182, 234, 0.22);
 }
 
 @media (min-width: 600px) {

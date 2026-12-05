@@ -1,5 +1,6 @@
 ---
 import { site } from "../content/site";
+import Logo from "./Logo.astro";
 
 interface Props {
   class?: string;
@@ -8,8 +9,6 @@ const { class: cls } = Astro.props;
 ---
 
 <a class:list={["brand", cls]} href="/" aria-label={`${site.name} – strona główna`}>
-  <span class="brand__text">
-    <span class="brand__name">{site.name}</span>
-    <span class="brand__sub">{site.short}</span>
-  </span>
+  <Logo class="brand__logo" />
+  <span class="brand__sub">{site.short}</span>
 </a>

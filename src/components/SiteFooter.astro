@@ -19,7 +19,7 @@ const { cta = false } = Astro.props;
     cta && (
       <div class="container footer__cta">
         <h2>Zadzwoń – omówię zakres prac i ustalę termin.</h2>
-        <a class="btn btn--call" href={phoneHref}><Icon name="phone" size={20} />Zadzwoń: {site.phoneDisplay}</a>
+        <a class="btn footer__phone" href={phoneHref} aria-label={`Zadzwoń: ${site.phoneDisplay}`}><Icon name="phone" size={22} />{site.phoneDisplay}</a>
       </div>
     )
   }

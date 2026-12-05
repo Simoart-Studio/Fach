@@ -1,0 +1,387 @@
+.area {
+  display: grid;
+  gap: 32px;
+}
+
+.map {
+  --map-sea: #aad3df;
+  --map-land: #ece8de;
+  --map-home: #f8f6f0;
+  --map-border: #ffffff;
+  --map-home-border: #8a7f9a;
+  --map-ink: #24303c;
+  --map-zone: #23589a;
+  margin: 0;
+  overflow: hidden;
+  background: var(--map-home);
+  border: 1px solid rgba(140, 182, 234, 0.3);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
+}
+
+.map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: inherit;
+}
+
+.map__sea {
+  fill: var(--map-sea);
+}
+
+.map__regions path {
+  fill: var(--map-land);
+  stroke: var(--map-border);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.map__home {
+  fill: var(--map-home);
+  stroke: var(--map-home-border);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.map__zone {
+  fill: var(--map-zone);
+  fill-opacity: 0.16;
+  stroke: var(--map-zone);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.map__route {
+  fill: none;
+  stroke: var(--map-zone);
+  stroke-width: calc(2px * var(--map-k, 0.5));
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+}
+
+.map__s {
+  transform: scale(var(--map-k, 0.5));
+}
+
+.map text {
+  paint-order: stroke;
+  stroke: rgba(255, 255, 255, 0.9);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.map__place circle {
+  fill: #fff;
+  stroke: var(--map-ink);
+  stroke-width: 1.5;
+}
+
+.map__place text {
+  font-size: 12px;
+  fill: #4a5561;
+}
+
+.map__place--major text {
+  font-weight: 500;
+  fill: var(--map-ink);
+}
+
+.map__sea-label text {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  fill: #4d7f96;
+  stroke: none;
+}
+
+.map__zone-label text {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  fill: var(--map-zone);
+  stroke: var(--map-sea);
+}
+
+.map__zone-label .map__zone-sub {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  fill: #2f4a63;
+}
+
+.map__pin path {
+  fill: var(--hot);
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+
+.map__pin circle {
+  fill: #fff;
+}
+
+.map__pulse {
+  fill: none;
+  stroke: var(--hot);
+  stroke-width: 1.5;
+  opacity: 0;
+}
+
+.map__card rect,
+.map__card path {
+  fill: var(--dark);
+}
+
+.map__card text {
+  stroke: none;
+}
+
+.map__card-kicker {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  fill: var(--accent-light);
+}
+
+.map__card-name {
+  font-size: 15px;
+  font-weight: 500;
+  fill: #fff;
+}
+
+.map__scale path {
+  fill: none;
+  stroke: var(--map-ink);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+
+.map__scale text {
+  font-size: 11px;
+  fill: var(--map-ink);
+}
+
+.map__legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+  padding: 12px 16px;
+  font-size: 0.8125rem;
+  color: var(--map-ink);
+  background: #fff;
+  border-top: 1px solid #ddd8cc;
+}
+
+.map__key {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.map__key::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.map__key--home::before {
+  background: var(--map-home);
+  border: 2px solid var(--map-home-border);
+}
+
+.map__key--zone::before {
+  background: rgba(35, 88, 154, 0.16);
+  border: 1.5px dashed var(--map-zone);
+}
+
+.map__key--hq::before {
+  width: 10px;
+  height: 10px;
+  margin: 0 2px;
+  background: var(--hot);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(198, 58, 50, 0.2);
+}
+
+.area__info {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.area__block h3 {
+  margin-bottom: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-light);
+}
+
+.area__block address {
+  font-style: normal;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.area__block .link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.area__cities {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.area__cities li {
+  padding: 12px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.area__note {
+  margin-top: 12px;
+  font-size: 0.9375rem;
+  color: var(--on-dark-muted);
+}
+
+.is-compact .map__far,
+.map:not(.is-compact) .map__near {
+  display: none;
+}
+
+.map__home {
+  animation: map-tint 1.2s ease 0.2s both;
+}
+
+.map__zone {
+  animation:
+    map-fade 0.9s ease 0.8s both,
+    map-breathe 3.2s ease-in-out 1.7s infinite alternate,
+    map-march 1.6s linear 1.7s infinite;
+}
+
+.map__route {
+  animation: map-draw 1.4s var(--ease) 1.3s both;
+}
+
+.map__place {
+  animation: map-pop 0.5s var(--ease) both;
+  animation-delay: calc(0.9s + var(--i, 0) * 60ms);
+}
+
+.map__sea-label,
+.map__zone-label {
+  animation: map-fade 0.8s ease 1.5s both;
+}
+
+.map__pin {
+  animation: map-drop 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) 0.4s both;
+}
+
+.map__pulse {
+  animation: map-pulse 2.6s ease-out 1.1s infinite;
+}
+
+.map__pulse--late {
+  animation-delay: 2.4s;
+}
+
+.map__card {
+  animation: map-rise 0.7s var(--ease) 0.7s both;
+}
+
+.js .map:not(.is-live) * {
+  animation-play-state: paused;
+}
+
+@keyframes map-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes map-tint {
+  from {
+    fill: var(--map-land);
+  }
+}
+
+@keyframes map-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes map-breathe {
+  to {
+    fill-opacity: 0.3;
+  }
+}
+
+@keyframes map-march {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+@keyframes map-pop {
+  from {
+    opacity: 0;
+    scale: 0;
+  }
+}
+
+@keyframes map-drop {
+  from {
+    opacity: 0;
+    translate: 0 -14px;
+  }
+}
+
+@keyframes map-rise {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+@keyframes map-pulse {
+  from {
+    opacity: 0.7;
+    scale: 1;
+  }
+
+  to {
+    opacity: 0;
+    scale: 3.2;
+  }
+}
+
+@media (min-width: 960px) {
+  .area {
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--gap);
+    align-items: center;
+  }
+
+  .map {
+    grid-column: 1 / span 8;
+  }
+
+  .area__info {
+    grid-column: 9 / span 4;
+    padding-left: 16px;
+  }
+}

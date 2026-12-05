@@ -1,12 +1,14 @@
 ---
 import { getImage } from "astro:assets";
+import AreaMap from "../components/AreaMap.astro";
 import Gallery from "../components/Gallery.astro";
 import Icon from "../components/Icon.astro";
 import Photo from "../components/Photo.astro";
+import SectionHead from "../components/SectionHead.astro";
 import ServiceCard from "../components/ServiceCard.astro";
 import { about, steps } from "../content/home";
 import { services } from "../content/services";
-import { phoneHref, site } from "../content/site";
+import { mapsHref, phoneHref, site } from "../content/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { byName, photo } from "../lib/photos";
 
@@ -32,8 +34,8 @@ const featured = [
 <BaseLayout
   cta
   overlay
-  title="Hydraulik Kościerzyna – ogrzewanie, gaz, spawanie | FACH"
-  description="Instalacje sanitarne, centralne ogrzewanie, montaż kotłów, instalacje gazowe, czyszczenie kanalizacji i spawanie. Zadzwoń: 502 762 856."
+  title="Hydraulik Trójmiasto i Kościerzyna – gaz, c.o., spawanie | FACH"
+  description="Hydraulik dla Gdańska, Gdyni, Sopotu i Kościerzyny: instalacje wodne, centralne ogrzewanie, kotły, przyłącza gazowe, kanalizacja i spawanie. Tel. 502 762 856."
 >
   <section class="hero">
     <div class="hero__panels" aria-hidden="true">
@@ -65,9 +67,10 @@ const featured = [
 
   <section class="section section--alt">
     <div class="container">
-      <div class="head">
-        <h2>O firmie</h2>
-      </div>
+      <SectionHead
+        title="O firmie"
+        lead="Jednoosobowa firma instalacyjna. Woda, ogrzewanie, gaz i spawanie w jednych rękach."
+      />
       <div class="split">
         <div class="frame">
           <Photo name={aboutPhoto.name} alt={aboutPhoto.alt} />
@@ -82,9 +85,10 @@ const featured = [
 
   <section class="section">
     <div class="container">
-      <div class="head">
-        <h2>Usługi</h2>
-      </div>
+      <SectionHead
+        title="Usługi"
+        lead="Od instalacji wodnych i grzewczych po przyłącza gazowe, udrażnianie kanalizacji i spawanie."
+      />
       <div class="cards">
         {services.map((s) => <ServiceCard service={s} />)}
       </div>
@@ -93,10 +97,10 @@ const featured = [
 
   <section class="section section--dark">
     <div class="container">
-      <div class="head">
-        <h2>Spawalnictwo</h2>
-        <p class="muted">Cztery metody spawania, dobierane do materiału i rodzaju połączenia.</p>
-      </div>
+      <SectionHead
+        title="Spawalnictwo"
+        lead="Cztery metody spawania, dobierane do materiału i rodzaju połączenia."
+      />
       <div class="split">
         <div class="frame">
           <Photo name={weldingPhoto.name} alt={weldingPhoto.alt} />
@@ -113,9 +117,10 @@ const featured = [
 
   <section class="section">
     <div class="container">
-      <div class="head">
-        <h2>Realizacje</h2>
-      </div>
+      <SectionHead
+        title="Realizacje"
+        lead="Łazienki, kotłownie, ogrzewanie podłogowe, przyłącza gazowe i instalacje techniczne."
+      />
       <Gallery items={featured} columns={4} />
       <p class="more"><a class="link" href="/realizacje">Wszystkie realizacje</a></p>
     </div>
@@ -123,9 +128,7 @@ const featured = [
 
   <section class="section section--alt">
     <div class="container">
-      <div class="head">
-        <h2>Jak wygląda współpraca</h2>
-      </div>
+      <SectionHead title="Jak wygląda współpraca" lead="Od pierwszego telefonu do gotowej instalacji." />
       <ol class="steps">
         {steps.map((step) => (
           <li>
@@ -137,15 +140,32 @@ const featured = [
     </div>
   </section>
 
-  <section class="section section--dark">
+  <section class="section section--dark" id="obszar">
     <div class="container">
-      <div class="head">
-        <h2>Obszar działania</h2>
-        <p class="muted">{site.areaLabel}.</p>
+      <SectionHead
+        title="Obszar działania"
+        lead="Hydraulik dla Gdańska, Gdyni i Sopotu. Dojeżdżam z Kościerzyny do całego Trójmiasta i na teren województwa pomorskiego."
+      />
+      <div class="area">
+        <AreaMap />
+        <div class="area__info">
+          <div class="area__block">
+            <h3>Siedziba</h3>
+            <address>
+              {site.address.street}<br />
+              {site.address.postalCode} {site.address.city}
+            </address>
+            <a class="link" href={mapsHref} target="_blank" rel="noopener">Wyznacz dojazd</a>
+          </div>
+          <div class="area__block">
+            <h3>Miejscowości</h3>
+            <ul class="area__cities">
+              {site.cities.map((city) => <li>{city}</li>)}
+            </ul>
+            <p class="area__note">Oraz pozostałe miejscowości województwa pomorskiego.</p>
+          </div>
+        </div>
       </div>
-      <ul class="areas">
-        {site.cities.map((city) => <li>{city}</li>)}
-      </ul>
     </div>
   </section>
 </BaseLayout>

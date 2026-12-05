@@ -31,9 +31,9 @@ export const services: Service[] = [
     image: "lazienka-prysznic-01",
     title: "Instalacje hydrauliczne i sanitarne",
     summary: "Hydraulika ogólna, instalacje wodne i sanitarne oraz biały montaż armatury.",
-    metaTitle: "Instalacje sanitarne, hydraulik Kościerzyna | FACH",
+    metaTitle: "Hydraulik Gdańsk, Gdynia, Sopot – instalacje wodne i sanitarne | FACH",
     metaDescription:
-      "Hydraulika ogólna, instalacje wodne i sanitarne, biały montaż. Kościerzyna, Gdańsk, Gdynia, Sopot i województwo pomorskie.",
+      "Hydraulik w Trójmieście i Kościerzynie: instalacje wodne i kanalizacyjne, naprawy, biały montaż. Gdańsk, Gdynia, Sopot. Tel. 502 762 856.",
     intro: "Wykonuję instalacje wodne i sanitarne – od rozprowadzenia rur po montaż armatury.",
     items: [
       { title: "Hydraulika ogólna", text: "Wykonanie, wymiana i naprawa instalacji wodnych i kanalizacyjnych." },
@@ -47,9 +47,9 @@ export const services: Service[] = [
     image: "kotlownia-miedz-01",
     title: "Ogrzewanie i kotły",
     summary: "Instalacje centralnego ogrzewania, montaż kotłów grzewczych i solarów c.w.u.",
-    metaTitle: "Montaż kotłów i ogrzewania – Kościerzyna | FACH",
+    metaTitle: "Montaż kotłów i instalacje c.o. – Trójmiasto, Kościerzyna | FACH",
     metaDescription:
-      "Instalacje centralnego ogrzewania, ogrzewanie podłogowe, montaż kotłów i solarów do c.w.u. Województwo pomorskie.",
+      "Centralne ogrzewanie, ogrzewanie podłogowe, montaż kotłów i solarów c.w.u. Gdańsk, Gdynia, Sopot, Kościerzyna. Tel. 502 762 856.",
     intro: "Wykonuję instalacje grzewcze i montuję urządzenia dobrane do budynku.",
     items: [
       { title: "Centralne ogrzewanie", text: "Wykonanie i modernizacja instalacji grzejnikowych oraz ogrzewania podłogowego z rozdzielaczami." },
@@ -63,8 +63,8 @@ export const services: Service[] = [
     image: "gaz-przylacze-01",
     title: "Instalacje i przyłącza gazowe",
     summary: "Przyłącza gazowe do budynków oraz instalacje gazowe.",
-    metaTitle: "Przyłącza i instalacje gazowe – Kościerzyna | FACH",
-    metaDescription: "Przyłącza gazowe do budynków i instalacje gazowe. Kościerzyna, Trójmiasto, województwo pomorskie.",
+    metaTitle: "Przyłącza i instalacje gazowe – Trójmiasto, Kościerzyna | FACH",
+    metaDescription: "Przyłącza gazowe do budynków i instalacje gazowe w domach. Gdańsk, Gdynia, Sopot, Kościerzyna i pomorskie. Tel. 502 762 856.",
     intro: "Wykonuję przyłącza gazowe i instalacje gazowe w budynkach.",
     items: [
       { title: "Przyłącza gazowe", text: "Zakres prac wynika z warunków przyłączenia wydanych przez operatora sieci gazowej." },
@@ -77,8 +77,8 @@ export const services: Service[] = [
     image: "kanalizacja-wykop-01",
     title: "Czyszczenie kanalizacji",
     summary: "Udrażnianie i czyszczenie instalacji kanalizacyjnych.",
-    metaTitle: "Udrażnianie kanalizacji – Kościerzyna | FACH",
-    metaDescription: "Czyszczenie i udrażnianie kanalizacji. Kościerzyna, Trójmiasto i województwo pomorskie.",
+    metaTitle: "Udrażnianie i czyszczenie kanalizacji – Trójmiasto | FACH",
+    metaDescription: "Udrażnianie odpływów i pionów, czyszczenie kanalizacji. Gdańsk, Gdynia, Sopot, Kościerzyna. Tel. 502 762 856.",
     intro: "Czyszczę i udrażniam instalacje kanalizacyjne.",
     items: [
       { title: "Udrażnianie odpływów", text: "Usuwanie zatorów w odpływach i pionach kanalizacyjnych." },
@@ -91,8 +91,8 @@ export const services: Service[] = [
     image: "techniczne-maszynownia-01",
     title: "Spawalnictwo",
     summary: "Spawanie TIG, MIG, autogenem oraz elektryczne.",
-    metaTitle: "Spawanie TIG, MIG i autogen – Kościerzyna | FACH",
-    metaDescription: "Spawanie TIG, MIG, autogenem i elektryczne. Kościerzyna, Trójmiasto, województwo pomorskie.",
+    metaTitle: "Spawanie TIG, MIG, autogen i elektrodą – Trójmiasto | FACH",
+    metaDescription: "Usługi spawalnicze: TIG, MIG, autogen i spawanie elektrodą otuloną. Gdańsk, Gdynia, Sopot, Kościerzyna. Tel. 502 762 856.",
     intro: "Spawam czterema metodami, dobieranymi do materiału i rodzaju połączenia.",
     items: [
       { title: "TIG", text: "Spawanie elektrodą nietopliwą w osłonie gazu obojętnego. Precyzyjne, czyste spoiny, m.in. w stali nierdzewnej." },

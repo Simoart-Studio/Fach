@@ -37,17 +37,35 @@
 }
 
 .nav__call {
+  position: relative;
   display: grid;
   place-items: center;
   grid-column: 1;
   justify-self: start;
   width: 44px;
   height: 44px;
-  color: var(--accent-light);
-  border: 1px solid rgba(143, 176, 230, 0.55);
+  color: #ff8f86;
+  background: #2c5c98;
+  border: 1px solid #4f7fbd;
+  box-shadow: 0 6px 18px -6px rgba(44, 92, 152, 0.7);
   transition:
     background 0.2s,
     border-color 0.2s;
+}
+
+.nav__call::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--accent-light);
+  opacity: 0;
+  animation: halo 2.8s ease-out 1.2s infinite;
+  pointer-events: none;
+}
+
+.nav__call .icon {
+  stroke-width: 2.4;
+  animation: ring 4s ease-in-out 1.6s infinite;
 }
 
 .nav__side {
@@ -101,42 +119,62 @@
 .brand {
   display: inline-flex;
   align-items: center;
+  gap: 14px;
   grid-column: 2;
   min-height: 44px;
   white-space: nowrap;
 }
 
-.brand__text {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  line-height: 1.15;
+.logo {
+  display: block;
+  flex: none;
+  width: auto;
 }
 
-.brand__name {
-  font-size: 1.125rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
+.logo__outline {
+  fill: #f8f8f9;
+}
+
+.logo__cold {
+  fill: #0258a1;
+}
+
+.logo__hot {
+  fill: #dd111d;
+}
+
+.logo__text {
+  fill: #2f3843;
+}
+
+.brand__logo {
+  height: 52px;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+  transition: transform 0.3s var(--ease);
 }
 
 .brand__sub {
   display: none;
-  font-size: 0.6875rem;
-  letter-spacing: 0.06em;
+  padding-left: 14px;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: normal;
   color: var(--on-dark-muted);
+  border-left: 1px solid rgba(140, 182, 234, 0.35);
 }
 
 .brand--footer {
-  margin-bottom: 8px;
-  color: var(--on-dark);
+  margin-bottom: 16px;
 }
 
-.brand--footer .brand__text {
-  align-items: flex-start;
+.brand--footer .brand__logo {
+  height: 80px;
 }
 
-.brand--footer .brand__name {
-  font-size: 1.25rem;
+.brand--footer .brand__sub {
+  display: block;
 }
 
 .burger {
@@ -265,51 +303,61 @@
   color: var(--on-dark-muted);
 }
 
-.callfab {
+.callbar {
   position: fixed;
-  right: 16px;
-  bottom: calc(16px + env(safe-area-inset-bottom));
+  inset: auto 0 0;
   z-index: 45;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  height: 56px;
-  padding: 0 22px 0 18px;
-  font-weight: 500;
-  color: #fff;
-  background: var(--accent);
-  border: 1px solid var(--accent-light);
-  box-shadow: 0 14px 30px -12px rgba(13, 27, 51, 0.6);
-  opacity: 0;
+  display: flex;
+  justify-content: center;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(19, 41, 74, 0.94);
+  border-top: 1px solid rgba(140, 182, 234, 0.25);
+  box-shadow: 0 -16px 32px -18px rgba(0, 0, 0, 0.55);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
   visibility: hidden;
-  transform: translateY(16px);
+  transform: translateY(100%);
   transition:
-    opacity 0.3s ease,
-    transform 0.35s var(--ease),
-    visibility 0s 0.35s,
-    background 0.2s;
+    transform 0.4s var(--ease),
+    visibility 0s 0.4s;
 }
 
-.callfab.is-shown {
-  opacity: 1;
+.callbar.is-shown {
   visibility: visible;
   transform: none;
   transition:
-    opacity 0.3s ease,
-    transform 0.35s var(--ease),
-    visibility 0s,
-    background 0.2s;
+    transform 0.4s var(--ease),
+    visibility 0s;
 }
 
-.menu-open .callfab {
+.callbar__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 360px;
+  min-height: 48px;
+  padding: 0 24px;
+  font-weight: 500;
+  color: #fff;
+  background: var(--button);
+  border: 1px solid var(--button);
+  transition: background 0.2s;
+}
+
+.callbar__btn .icon {
+  animation: ring 4s ease-in-out 1s infinite;
+}
+
+.callbar__num {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.menu-open .callbar {
   visibility: hidden;
   opacity: 0;
-}
-
-@media (min-width: 360px) {
-  .brand__sub {
-    display: block;
-  }
 }
 
 @media (min-width: 960px) {
@@ -317,8 +365,8 @@
     display: flex;
   }
 
-  .brand__name {
-    font-size: 1.375rem;
+  .brand__logo {
+    height: 64px;
   }
 
   .burger,
@@ -337,12 +385,45 @@
     transform: scaleX(1);
   }
 
-  .nav__call:hover {
-    background: rgba(143, 176, 230, 0.16);
-    border-color: var(--accent-light);
+  .brand:hover .brand__logo {
+    transform: scale(1.04);
   }
 
-  .callfab:hover {
-    background: var(--accent-hover);
+  .nav__call:hover {
+    background: #34689f;
+  }
+
+  .callbar__btn:hover {
+    background: var(--button-hover);
+  }
+}
+
+@keyframes halo {
+  from {
+    opacity: 0.9;
+    transform: none;
+  }
+
+  70%,
+  to {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+
+@keyframes ring {
+  0%,
+  12%,
+  100% {
+    transform: none;
+  }
+
+  3%,
+  9% {
+    transform: rotate(-12deg);
+  }
+
+  6% {
+    transform: rotate(12deg);
   }
 }

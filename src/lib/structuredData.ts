@@ -1,9 +1,14 @@
-import { site } from "../content/site";
-import { services } from "../content/services";
+import { mapsHref, site } from "../content/site";
+import { services, type Service } from "../content/services";
 
 type Schema = Record<string, unknown>;
 
 const businessId = (base: URL) => new URL("/#firma", base).href;
+
+const areaServed = () => [
+  ...site.cities.map((name) => ({ "@type": "City", name })),
+  { "@type": "AdministrativeArea", name: `województwo ${site.address.region}` },
+];
 
 export const toJsonLd = (schema: Schema) => JSON.stringify(schema).replace(/</g, "\\u003c");
 
@@ -29,10 +34,29 @@ export function businessSchema(base: URL): Schema {
       addressCountry: "PL",
     },
     geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lon },
-    areaServed: [
-      ...site.cities.map((name) => ({ "@type": "City", name })),
-      { "@type": "AdministrativeArea", name: `województwo ${site.address.region}` },
-    ],
+    hasMap: mapsHref,
+    areaServed: areaServed(),
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Usługi",
+      itemListElement: services.map((s) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: s.title, url: new URL(`/uslugi/${s.slug}`, base).href },
+      })),
+    },
+  };
+}
+
+export function serviceSchema(base: URL, service: Service): Schema {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: service.title,
+    description: service.metaDescription,
+    url: new URL(`/uslugi/${service.slug}`, base).href,
+    serviceType: service.title,
+    provider: { "@id": businessId(base) },
+    areaServed: areaServed(),
   };
 }
 

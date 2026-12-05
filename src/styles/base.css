@@ -1,19 +1,25 @@
 :root {
-  --bg: #faf7f0;
-  --alt: #f1ece0;
-  --ink: #0e1a24;
-  --muted: #5b6770;
-  --line: #e2dccd;
-  --dark: #0d1b33;
-  --accent: #1e3f7a;
-  --accent-hover: #162f5e;
-  --accent-light: #8fb0e6;
-  --button: var(--accent);
-  --button-hover: var(--accent-hover);
-  --on-dark: #eef3fb;
-  --on-dark-muted: #b9c6dc;
+  --bg: #f5f7fa;
+  --alt: #e8eef6;
+  --ink: #14212f;
+  --muted: #566476;
+  --line: #d3dce8;
+  --dark: #13294a;
+  --accent: #23589a;
+  --accent-hover: #1b4780;
+  --accent-light: #8cb6ea;
+  --hot: #c63a32;
+  --hot-hover: #a82f28;
+  --hot-light: #f08178;
+  --flow-cold: #2f80ed;
+  --flow-hot: #e8403a;
+  --button: var(--hot);
+  --button-hover: var(--hot-hover);
+  --on-dark: #eef3fa;
+  --on-dark-muted: #b6c5da;
+  --radius: 8px;
+  --radius-sm: 6px;
   --focus: var(--accent);
-  --band: rgba(30, 63, 122, 0.08);
   --nav-h: 68px;
   --gap: 16px;
   --section-y: 72px;
@@ -126,7 +132,7 @@ button {
 }
 
 h1 {
-  font-size: clamp(2rem, 8vw, 3.5rem);
+  font-size: clamp(1.75rem, 6.5vw, 2.75rem);
   text-wrap: balance;
   line-height: 1.1;
   font-weight: 400;
@@ -134,7 +140,7 @@ h1 {
 }
 
 h2 {
-  font-size: clamp(1.625rem, 5vw, 2.5rem);
+  font-size: clamp(1.375rem, 4.5vw, 2rem);
   line-height: 1.15;
   font-weight: 400;
   letter-spacing: -0.01em;
@@ -172,6 +178,28 @@ h3 {
     border-color 0.2s,
     color 0.2s,
     transform 0.2s;
+}
+
+.btn,
+.chip,
+.action,
+.nav__call,
+.nav__call::after,
+.callbar__btn,
+.g__zoom,
+.skip-link {
+  border-radius: var(--radius-sm);
+}
+
+.card,
+.steps li,
+.g,
+.map,
+.frame img,
+.frame::before,
+.footer__frame,
+.lightbox img {
+  border-radius: var(--radius);
 }
 
 .btn--sm {
@@ -213,7 +241,7 @@ h3 {
   display: inline-block;
   padding: 10px 0;
   font-weight: 500;
-  border-bottom: 1px solid var(--accent);
+  border-bottom: 2px solid var(--hot);
   transition: color 0.2s;
 }
 
@@ -235,7 +263,7 @@ h3 {
   }
 
   .btn--call:hover {
-    background: rgba(143, 176, 230, 0.16);
+    background: rgba(140, 182, 234, 0.16);
     border-color: var(--accent-light);
   }
 

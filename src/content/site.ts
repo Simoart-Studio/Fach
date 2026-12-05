@@ -3,6 +3,7 @@ export const site = {
   legalName: "FACH Usługi Hydrauliczne i Przyłącza Gazowe Adam Stando",
   owner: "Adam Stando",
   founded: "4 lipca 2019",
+  foundedYear: 2019,
   tagline: "Instalacje hydrauliczne, grzewcze i gazowe",
   short: "Hydraulika · Gaz · Spawanie",
   description:
@@ -16,7 +17,7 @@ export const site = {
     region: "pomorskie",
   },
   geo: { lat: 54.1206, lon: 17.9777 },
-  cities: ["Kościerzyna", "Gdańsk", "Gdynia", "Sopot"],
+  cities: ["Gdańsk", "Gdynia", "Sopot", "Kościerzyna", "Kartuzy", "Wejherowo", "Rumia", "Pruszcz Gdański"],
   areaLabel: "Kościerzyna, Trójmiasto i całe województwo pomorskie",
 } as const;
 
