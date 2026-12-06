@@ -101,7 +101,7 @@ const initScrollState = () => {
   }
 
   window.addEventListener("scroll", onScroll, { passive: true });
-  update();
+  requestAnimationFrame(update);
 };
 
 initReveal();

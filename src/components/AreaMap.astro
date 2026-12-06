@@ -100,8 +100,7 @@ const corner = (v: typeof VIEW) => `${v.x + v.width - 8} ${v.y + v.height - 8}`;
   const svg = map?.querySelector("svg");
 
   if (map && svg) {
-    const fit = () => {
-      const width = svg.getBoundingClientRect().width;
+    const fit = (width: number) => {
       if (!width) return;
       const compact = width < COMPACT_BELOW_PX;
       const view = (compact ? map.dataset.compact : map.dataset.full) ?? "";
@@ -111,8 +110,8 @@ const corner = (v: typeof VIEW) => `${v.x + v.width - 8} ${v.y + v.height - 8}`;
     };
 
     map.querySelectorAll<SVGElement>("[data-step]").forEach((el) => el.style.setProperty("--i", el.dataset.step ?? "0"));
-    fit();
-    if ("ResizeObserver" in window) new ResizeObserver(fit).observe(svg);
+    if ("ResizeObserver" in window) new ResizeObserver(([entry]) => fit(entry.contentRect.width)).observe(svg);
+    else fit(svg.getBoundingClientRect().width);
 
     if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver(

@@ -13,9 +13,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { byName, photo } from "../lib/photos";
 
 const aboutPhoto = byName("pex-szkielet-01");
-const IMAGE_QUALITY = 70;
+const IMAGE_QUALITY = 60;
 const heroPanels = ["gaz-przylacze-01", "kotlownia-miedz-01", "podlogowka-petle-01", "techniczne-maszynownia-01"];
-const panels = await Promise.all(heroPanels.map((name) => getImage({ src: photo(name), format: "webp", quality: IMAGE_QUALITY })));
+const panels = await Promise.all(heroPanels.map((name) => getImage({ src: photo(name), format: "webp", quality: IMAGE_QUALITY, widths: [240, 360, photo(name).width].filter((w) => w <= photo(name).width) })));
 const MOBILE_PANELS = 2;
 const EMPTY_IMAGE = "data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAACAkQBADs=";
 const welding = services.find((s) => s.slug === "spawalnictwo")!;
@@ -43,7 +43,15 @@ const featured = [
       {panels.map((panel, i) =>
         i < MOBILE_PANELS ? (
           <picture>
-            <img src={panel.src} width={panel.attributes.width} height={panel.attributes.height} alt="" fetchpriority="high" />
+            <img
+              src={panel.src}
+              srcset={panel.srcSet.attribute}
+              sizes="50vw"
+              width={panel.attributes.width}
+              height={panel.attributes.height}
+              alt=""
+              fetchpriority="high"
+            />
           </picture>
         ) : (
           <picture>

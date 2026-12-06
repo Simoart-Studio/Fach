@@ -74,7 +74,7 @@ const exact = (href: string) => (path === href ? "page" : undefined);
 
   if (nav.dataset.overlay === "true") {
     const onScroll = () => nav.classList.toggle("is-solid", window.scrollY > 40);
-    onScroll();
+    requestAnimationFrame(onScroll);
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 

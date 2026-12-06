@@ -106,7 +106,8 @@ const fullImages = await Promise.all(shown.map((p) => getImage({ src: photo(p.na
     looping: false,
     hovered: false,
     focused: false,
-    inView: true,
+    inView: !("IntersectionObserver" in window),
+    rendered: Number.NaN,
     dragged: false,
     holdUntil: 0,
     tween: null as null | { from: number; to: number; start: number },
@@ -124,8 +125,10 @@ const fullImages = await Promise.all(shown.map((p) => getImage({ src: photo(p.na
   const wrap = (x: number) => (state.loop > 0 ? ((x % state.loop) + state.loop) % state.loop : 0);
 
   const render = () => {
-    if (!track) return;
-    track.style.setProperty("--x", `${-wrap(state.x)}px`);
+    const x = Math.round(wrap(state.x) * 100) / 100;
+    if (!track || x === state.rendered) return;
+    state.rendered = x;
+    track.style.setProperty("--x", `${-x}px`);
   };
 
   const build = () => {
@@ -276,16 +279,16 @@ const fullImages = await Promise.all(shown.map((p) => getImage({ src: photo(p.na
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(([entry]) => (state.inView = entry.isIntersecting)).observe(carousel);
     }
-    let width = viewport.clientWidth;
+    let width = -1;
     if ("ResizeObserver" in window) {
-      new ResizeObserver(() => {
-        if (viewport.clientWidth === width) return;
-        width = viewport.clientWidth;
+      new ResizeObserver(([entry]) => {
+        if (entry.contentRect.width === width) return;
+        width = entry.contentRect.width;
         build();
       }).observe(viewport);
+    } else {
+      build();
     }
-    window.addEventListener("load", build, { once: true });
-    build();
     requestAnimationFrame(frame);
   }
 
