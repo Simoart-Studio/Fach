@@ -19,7 +19,7 @@ const cats = categories
   .filter((c) => c.count > 0);
 const perView = columns + 1;
 const sizes = `(min-width: ${CONTAINER_PX}px) ${Math.round(CONTAINER_PX / perView)}px, (min-width: 960px) ${Math.round(100 / perView)}vw, (min-width: 600px) 30vw, 46vw`;
-const fullImages = await Promise.all(shown.map((p) => getImage({ src: photo(p.name), format: "webp" })));
+const fullImages = await Promise.all(shown.map((p) => getImage({ src: photo(p.name), format: "webp", quality: 80 })));
 ---
 
 {

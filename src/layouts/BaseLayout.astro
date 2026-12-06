@@ -4,6 +4,8 @@ import "@fontsource/ibm-plex-sans/latin-ext-400.css";
 import "@fontsource/ibm-plex-sans/latin-500.css";
 import "@fontsource/ibm-plex-sans/latin-ext-500.css";
 import "../styles/global.css";
+import plexLatin400 from "@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url";
+import plexLatin500 from "@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-500-normal.woff2?url";
 import SiteFooter from "../components/SiteFooter.astro";
 import Icon from "../components/Icon.astro";
 import SiteHeader from "../components/SiteHeader.astro";
@@ -40,6 +42,8 @@ const schemas = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <script is:inline>document.documentElement.classList.add("js");</script>
+    <link rel="preload" href={plexLatin400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={plexLatin500} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta

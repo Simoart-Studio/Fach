@@ -38,18 +38,11 @@
   height: 100%;
   object-fit: cover;
   filter: grayscale(0.45) contrast(1.05);
-  animation:
-    panel 1.2s ease-out both,
-    drift 22s ease-in-out 1.2s infinite alternate;
+  animation: panel 0.9s var(--ease) both;
 }
 
 .hero__panels picture:nth-child(n + 3) {
   display: none;
-}
-
-.hero__panels picture:nth-child(2n) img {
-  animation-delay: 0.12s, 1.32s;
-  animation-duration: 1.2s, 27s;
 }
 
 .hero__inner {
@@ -63,7 +56,7 @@
 }
 
 .hero__inner > * {
-  animation: rise 0.9s var(--ease) both;
+  animation: rise 0.6s var(--ease) both;
 }
 
 .hero__inner > h1 {
@@ -71,11 +64,11 @@
 }
 
 .hero__inner > :nth-child(2) {
-  animation-delay: 0.15s;
+  animation-delay: 0.08s;
 }
 
 .hero__inner > :nth-child(3) {
-  animation-delay: 0.3s;
+  animation-delay: 0.16s;
 }
 
 .hero__inner h1 {
@@ -146,12 +139,6 @@
   }
 }
 
-@keyframes drift {
-  to {
-    transform: scale(1.07);
-  }
-}
-
 @keyframes panel {
   from {
     transform: scale(1.1);
@@ -181,14 +168,6 @@
 
   .hero__panels picture:nth-child(n + 3) {
     display: block;
-  }
-
-  .hero__panels picture:nth-child(3) img {
-    animation-delay: 0.24s, 1.44s;
-  }
-
-  .hero__panels picture:nth-child(4) img {
-    animation-delay: 0.36s, 1.56s;
   }
 
   .page-head {

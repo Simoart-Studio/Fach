@@ -11,6 +11,7 @@ interface Props {
 }
 const { name, alt, sizes = "(min-width: 960px) 460px, 100vw", eager = false, class: cls } = Astro.props;
 const RESPONSIVE_WIDTHS = [240, 360];
+const IMAGE_QUALITY = 70;
 const src = photo(name);
 const widths = [...RESPONSIVE_WIDTHS, src.width].filter((w, i, a) => w <= src.width && a.indexOf(w) === i);
 ---
@@ -21,6 +22,7 @@ const widths = [...RESPONSIVE_WIDTHS, src.width].filter((w, i, a) => w <= src.wi
   alt={alt}
   widths={widths}
   sizes={sizes}
+  quality={IMAGE_QUALITY}
   loading={eager ? "eager" : "lazy"}
   decoding="async"
   fetchpriority={eager ? "high" : undefined}
