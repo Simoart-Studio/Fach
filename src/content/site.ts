@@ -2,8 +2,8 @@ export const site = {
   name: "FACH",
   legalName: "FACH Usługi Hydrauliczne i Przyłącza Gazowe Adam Stando",
   owner: "Adam Stando",
-  founded: "4 lipca 2019",
-  foundedYear: 2019,
+  experienceYears: 15,
+  foundingYear: "2011",
   tagline: "Instalacje hydrauliczne, grzewcze i gazowe",
   short: "Hydraulika · Gaz · Spawanie",
   description:

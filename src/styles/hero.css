@@ -66,6 +66,10 @@
   animation: rise 0.9s var(--ease) both;
 }
 
+.hero__inner > h1 {
+  animation-name: lift;
+}
+
 .hero__inner > :nth-child(2) {
   animation-delay: 0.15s;
 }
@@ -136,6 +140,12 @@
   }
 }
 
+@keyframes lift {
+  from {
+    transform: translateY(24px);
+  }
+}
+
 @keyframes drift {
   to {
     transform: scale(1.07);
@@ -144,8 +154,7 @@
 
 @keyframes panel {
   from {
-    opacity: 0;
-    transform: scale(1.06);
+    transform: scale(1.1);
   }
 }
 

@@ -23,7 +23,7 @@ export function businessSchema(base: URL): Schema {
     url: new URL("/", base).href,
     telephone: site.phone,
     image: new URL("/og.jpg", base).href,
-    foundingDate: "2019-07-04",
+    foundingDate: site.foundingYear,
     knowsAbout: services.map((s) => s.title),
     address: {
       "@type": "PostalAddress",

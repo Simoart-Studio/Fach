@@ -1,5 +1,5 @@
 export const about = [
-  "FACH to jednoosobowa firma instalacyjna z Kościerzyny, działająca od 2019 roku. Prowadzę ją osobiście: Adam Stando.",
+  "FACH to jednoosobowa firma instalacyjna z Kościerzyny, działająca od 15 lat. Prowadzę ją osobiście: Adam Stando.",
   "Wykonuję instalacje hydrauliczne i sanitarne, centralne ogrzewanie, montaż kotłów grzewczych, armatury i białego montażu oraz instalacje wodno-gazowe i przyłącza gazowe.",
   "Czyszczę też kanalizację i wykonuję prace spawalnicze. Doradzam przy doborze urządzeń i rozwiązań poprawiających efektywność energetyczną.",
 ];

@@ -14,10 +14,10 @@ const aboutPhoto = byName("kotlownia-miedz-02");
 <BaseLayout
   cta
   title="O firmie – FACH Adam Stando, hydraulik z Kościerzyny"
-  description="Adam Stando, FACH – jednoosobowa firma instalacyjna z Kościerzyny, działająca od 2019 roku w województwie pomorskim."
+  description="Adam Stando, FACH – jednoosobowa firma instalacyjna z Kościerzyny, działająca od 15 lat w województwie pomorskim."
   trail={[{ name: "O firmie", path: "/o-firmie" }]}
 >
-  <PageHeader title="O firmie" lead={`Działam od ${site.founded} roku. Siedziba firmy mieści się w Kościerzynie.`} trail={[{ name: "O firmie" }]} />
+  <PageHeader title="O firmie" lead={`Działam od ${site.experienceYears} lat. Siedziba firmy mieści się w Kościerzynie.`} trail={[{ name: "O firmie" }]} />
   <section class="section">
     <div class="container">
       <SectionHead title="Czym się zajmuję" />
@@ -45,7 +45,7 @@ const aboutPhoto = byName("kotlownia-miedz-02");
         <div><dt>Nazwa</dt><dd>{site.legalName}</dd></div>
         <div><dt>Właściciel</dt><dd>{site.owner}</dd></div>
         <div><dt>Siedziba</dt><dd>{site.address.street}, {site.address.postalCode} {site.address.city}</dd></div>
-        <div><dt>Działalność od</dt><dd>{site.founded} r.</dd></div>
+        <div><dt>Doświadczenie</dt><dd>{site.experienceYears} lat</dd></div>
         <div><dt>Zakres</dt><dd>{services.map((s) => s.title).join(", ")}</dd></div>
         <div><dt>Obszar działania</dt><dd>{site.areaLabel}</dd></div>
         </dl>
