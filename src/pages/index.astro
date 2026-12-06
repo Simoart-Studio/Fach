@@ -12,7 +12,7 @@ import { mapsHref, phoneHref, site } from "../content/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { byName, photo } from "../lib/photos";
 
-const aboutPhoto = byName("pex-szkielet-01");
+const aboutPhoto = byName("techniczne-scienna-01");
 const IMAGE_QUALITY = 60;
 const heroPanels = ["gaz-przylacze-01", "kotlownia-miedz-01", "podlogowka-petle-01", "techniczne-maszynownia-01"];
 const panels = await Promise.all(heroPanels.map((name) => getImage({ src: photo(name), format: "webp", quality: IMAGE_QUALITY, widths: [240, 360, photo(name).width].filter((w) => w <= photo(name).width) })));
